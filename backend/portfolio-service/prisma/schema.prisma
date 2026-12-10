@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// SMinicio-000: Información básica y presentación profesional del portafolio (Singleton id = 1)
+model InicioProfile {
+  id                  Int      @id @default(1)
+  fullName            String   @map("full_name")
+  professionalProfile String   @map("professional_profile")
+  age                 Int?
+  country             String
+  email               String
+  phone               String?
+  cvSummary           String   @map("cv_summary") @db.Text
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  @@map("inicio_profile")
+}
+
+/// MOD-003: Gestor de CV — Documento principal del currículum
+model Cv {
+  id         String       @id @default(uuid()) @map("cv_id")
+  fileName   String       @map("file_name")
+  fileKey    String       @map("file_key")
+  fileFormat String       @default("PDF") @map("file_format")
+  fileSize   Int          @map("file_size")
+  version    String
+  isActive   Boolean      @default(true) @map("is_active")
+  createdAt  DateTime     @default(now()) @map("created_at")
+  updatedAt  DateTime     @updatedAt @map("updated_at")
+  versions   CvVersion[]
+  downloads  CvDownload[]
+
+  @@map("cv")
+}
+
+/// MOD-003: Historial de versiones del CV
+model CvVersion {
+  id                String   @id @default(uuid()) @map("version_id")
+  cvId              String   @map("cv_id")
+  versionNumber     String   @map("version_number")
+  fileName          String   @map("file_name")
+  fileKey           String   @map("file_key")
+  fileSize          Int      @map("file_size")
+  changeDescription String?  @map("change_description")
+  isActive          Boolean  @default(false) @map("is_active")
+  createdAt         DateTime @default(now()) @map("created_at")
+  cv                Cv       @relation(fields: [cvId], references: [id], onDelete: Cascade)
+
+  @@map("cv_versions")
+}
+
+/// MOD-003: Registro de descargas del CV para estadísticas
+model CvDownload {
+  id           String   @id @default(uuid()) @map("download_id")
+  cvId         String   @map("cv_id")
+  downloadDate DateTime @default(now()) @map("download_date")
+  source       String   @default("inicio_bio1")
+  status       String   @default("COMPLETED")
+  cv           Cv       @relation(fields: [cvId], references: [id], onDelete: Cascade)
+
+  @@map("cv_downloads")
+}

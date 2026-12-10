@@ -1,0 +1,28 @@
+@host = http://localhost:3001
+@api = {{host}}/api/v1
+
+### Healthcheck (200 OK / 503 Service Unavailable)
+GET {{host}}/health
+Accept: application/json
+
+###
+
+### Consultar perfil de Inicio - SMinicio-000 (200 OK / 404 Not Found)
+GET {{api}}/portfolio/inicio
+Accept: application/json
+
+###
+
+### Crear o actualizar perfil de Inicio - SMinicio-000 (200 OK / 400 Bad Request)
+PUT {{api}}/portfolio/inicio
+Content-Type: application/json
+
+{
+  "fullName": "Nombre del Desarrollador",
+  "professionalProfile": "Full Stack Software Engineer",
+  "age": 25,
+  "country": "México",
+  "email": "contacto@ejemplo.com",
+  "phone": "+52 000 000 0000",
+  "cvSummary": "Desarrollador enfocado en arquitecturas escalables, microservicios con NestJS, React y soluciones cloud."
+}

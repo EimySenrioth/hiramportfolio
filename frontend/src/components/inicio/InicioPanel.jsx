@@ -8,10 +8,19 @@ import styles from './InicioPanel.module.css';
 export function InicioPanel({ headerBlock, bioRows, activeCv }) {
   const [downloaded, setDownloaded] = useState(false);
 
-  const handleCvDownload = () => {
-    if (activeCv?.cv_id) {
-      registerCvDownload(activeCv.cv_id, 'inicio_bio1');
-      setDownloaded(true);
+  const handleCvDownload = async () => {
+    if (!activeCv?.cv_id) return;
+
+    const result = await registerCvDownload(activeCv.cv_id, 'inicio_bio1');
+    setDownloaded(true);
+
+    if (result?.downloadUrl) {
+      const link = document.createElement('a');
+      link.href = result.downloadUrl;
+      link.download = result.fileName || activeCv.file_name || 'CV.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
     }
   };
 
