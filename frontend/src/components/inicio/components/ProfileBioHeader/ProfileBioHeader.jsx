@@ -19,8 +19,10 @@ export function ProfileBioHeader({ headerBlock, activeCv, onDownloadCv, download
         <div className={styles.cvActionWrap}>
           <a
             href={activeCv.file_url}
-            download={activeCv.file_name}
-            onClick={onDownloadCv}
+            onClick={(e) => {
+              e.preventDefault();
+              onDownloadCv();
+            }}
             className={styles.cvButton}
           >
             {downloaded ? (

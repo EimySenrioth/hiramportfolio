@@ -1,7 +1,6 @@
+import { ENDPOINTS } from './endpoints/endpoints.js';
 import { aboutMock } from '@mocks/about.mock.js';
 import { contactMock } from '@mocks/contact.mock.js';
-import { contentBlocksMock } from '@mocks/content.mock.js';
-import { cvMock, cvVersionsMock } from '@mocks/cv.mock.js';
 import { projectsMock } from '@mocks/projects.mock.js';
 import { technologiesMock } from '@mocks/technologies.mock.js';
 import { trajectoryMock } from '@mocks/trajectory.mock.js';
@@ -62,70 +61,120 @@ function normalizeProject(project) {
   };
 }
 
-export async function getHomeEditorialContent() {
-  if (!USE_MOCKS) {
-    const res = await fetch(`${API_BASE}/content?module=INICIO`);
-    if (!res.ok) throw new Error('Error al consultar bloques editoriales de Inicio');
-    return res.json();
-  }
+function mapInicioProfileToView(profile) {
+  const headerBlock = {
+    content_id: `inicio-header-${profile.id}`,
+    module: 'INICIO',
+    section_key: 'MY_BIO_1',
+    title: profile.professionalProfile,
+    subtitle: 'EimySenrioth',
+    content: profile.cvSummary,
+    portrait_url: '/avatar.png',
+    secondary_photo_url: '/canalyt.jpg',
+    status: 'PUBLISHED',
+    updated_at: profile.updatedAt,
+  };
 
-  const published = contentBlocksMock.filter(
-    (item) => item.module === 'INICIO' && item.status === 'PUBLISHED'
-  );
-  const headerBlock = published.find((item) => item.section_key === 'MY_BIO_1') || null;
-  const bioRows = published.filter((item) => item.section_key.startsWith('MY_BIO_ROW_'));
+  const bioRows = [
+    {
+      content_id: 'inicio-field-name',
+      section_key: 'MY_BIO_ROW_1',
+      title: 'Nombre',
+      content: profile.fullName,
+    },
+    {
+      content_id: 'inicio-field-profile',
+      section_key: 'MY_BIO_ROW_2',
+      title: 'Perfil Profesional',
+      content: profile.professionalProfile,
+    },
+    ...(profile.age != null
+      ? [
+          {
+            content_id: 'inicio-field-age',
+            section_key: 'MY_BIO_ROW_3',
+            title: 'Edad',
+            content: `${profile.age} años`,
+          },
+        ]
+      : []),
+    {
+      content_id: 'inicio-field-country',
+      section_key: 'MY_BIO_ROW_4',
+      title: 'País',
+      content: profile.country,
+    },
+    {
+      content_id: 'inicio-field-email',
+      section_key: 'MY_BIO_ROW_5',
+      title: 'Contacto · Email',
+      content: profile.email,
+      href: `mailto:${profile.email}`,
+    },
+    ...(profile.phone
+      ? [
+          {
+            content_id: 'inicio-field-phone',
+            section_key: 'MY_BIO_ROW_6',
+            title: 'Contacto · Teléfono',
+            content: profile.phone,
+            href: `tel:${profile.phone.replace(/\s+/g, '')}`,
+          },
+        ]
+      : []),
+  ];
 
   return { headerBlock, bioRows };
 }
 
-/**
- * MOD-003 (RF-003): Resuelve únicamente la versión activa usando `active_version_id` o `is_active: true`.
- */
-export async function getActiveCv() {
-  if (!USE_MOCKS) {
-    const res = await fetch(`${API_BASE}/cv/active`);
-    if (!res.ok) throw new Error('Error al obtener el CV activo');
-    return res.json();
+export async function getHomeEditorialContent(signal) {
+  const res = await fetch(ENDPOINTS.PORTFOLIO.INICIO, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal,
+  });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} al consultar Inicio`);
   }
+  const profile = await res.json();
+  return mapInicioProfileToView(profile);
+}
 
-  const activeVersion =
-    cvVersionsMock.find((ver) => ver.version_id === cvMock.active_version_id && ver.is_active) ||
-    cvVersionsMock.find((ver) => ver.is_active) ||
-    null;
-
-  if (!activeVersion) return cvMock;
-
+/**
+ * MOD-003 (RF-003): Consulta el CV activo desde portfolio-service (PostgreSQL + Redis).
+ */
+export async function getActiveCv(signal) {
+  const res = await fetch(ENDPOINTS.PORTFOLIO.CV_ACTIVE, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal,
+  });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} al obtener el CV activo`);
+  }
+  const data = await res.json();
   return {
-    cv_id: cvMock.cv_id,
-    active_version_id: activeVersion.version_id,
-    file_name: activeVersion.file_name,
-    file_url: activeVersion.file_url,
-    file_format: activeVersion.file_format,
-    file_size: activeVersion.file_size,
-    version: activeVersion.version_number,
-    change_description: activeVersion.change_description,
-    is_active: true,
-    created_at: activeVersion.created_at,
+    cv_id: data.cvId,
+    file_name: data.fileName,
+    file_url: ENDPOINTS.PORTFOLIO.CV_DOWNLOAD,
+    file_format: data.fileFormat,
+    file_size: data.fileSize,
+    version: data.version,
+    is_active: data.isActive,
+    created_at: data.createdAt,
   };
 }
 
-export async function registerCvDownload(cvId, source = 'home_panel') {
-  if (!USE_MOCKS) {
-    await fetch(`${API_BASE}/cv/downloads`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ cv_id: cvId, source }),
-    });
-    return;
+export async function registerCvDownload(_cvId, source = 'inicio_bio1') {
+  const res = await fetch(ENDPOINTS.PORTFOLIO.CV_DOWNLOAD, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ source }),
+  });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} al registrar descarga de CV`);
   }
-
-  return {
-    download_id: `dl-${Date.now()}`,
-    cv_id: cvId,
-    download_date: new Date().toISOString(),
-    source,
-    status: 'COMPLETED',
-  };
+  return res.json();
 }
 
 export async function getProjects() {

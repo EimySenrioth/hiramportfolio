@@ -27,27 +27,35 @@ export function PortfolioPage() {
   const [aboutData, setAboutData] = useState(null);
 
   useEffect(() => {
+    const controller = new AbortController();
     let mounted = true;
 
     Promise.all([
-      getHomeEditorialContent(),
-      getActiveCv(),
+      getHomeEditorialContent(controller.signal),
+      getActiveCv(controller.signal),
       getProjects(),
       getTrajectoryData(),
       getContactContent(),
       getAboutContent(),
-    ]).then(([editorial, cv, projectList, trajectory, contact, about]) => {
-      if (!mounted) return;
-      setHomeData(editorial);
-      setActiveCv(cv);
-      setProjects(projectList);
-      setTrajectoryData(trajectory);
-      setContactData(contact);
-      setAboutData(about);
-    });
+    ])
+      .then(([editorial, cv, projectList, trajectory, contact, about]) => {
+        if (!mounted) return;
+        setHomeData(editorial);
+        setActiveCv(cv);
+        setProjects(projectList);
+        setTrajectoryData(trajectory);
+        setContactData(contact);
+        setAboutData(about);
+      })
+      .catch((error) => {
+        if (error.name !== 'AbortError') {
+          console.error('[PortfolioPage] Error cargando datos:', error);
+        }
+      });
 
     return () => {
       mounted = false;
+      controller.abort();
     };
   }, []);
 

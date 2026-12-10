@@ -57,8 +57,9 @@ lerna-debug.log*
 Thumbs.db
 Desktop.ini
 
-# Local scripts
+# Local scripts & uploads
 start.bat
+uploads/
 
 # Images
 *.png
