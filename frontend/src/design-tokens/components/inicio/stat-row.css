@@ -1,0 +1,6 @@
+:root {
+  /* Filas de campos de perfil (.stat-row) con redondez pill igual a la barra informativa */
+  --stat-row-radius: var(--info-bar-radius);
+  --stat-row-bg-odd: rgba(220, 225, 235, 0.14);
+  --stat-row-bg-even: rgba(220, 225, 235, 0.07);
+}

@@ -1,0 +1,31 @@
+.chevronBtn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: rgba(8, 19, 38, 0.36);
+  color: var(--color-accent-blue);
+  width: 46px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.chevronBtn:hover {
+  color: var(--color-accent-cyan);
+  background: rgba(18, 33, 55, 0.78);
+  border-color: var(--color-border-cyan);
+  box-shadow: var(--glow-blue);
+}
+
+.svg {
+  width: 30px;
+  height: 24px;
+}
+
+.prev {
+  transform: rotate(180deg);
+}

@@ -1,0 +1,31 @@
+export const detailModalTokens = {
+  backdrop: 'var(--detail-modal-backdrop)',
+  maxWidth: 'var(--detail-modal-max-width)',
+  radius: 'var(--detail-modal-radius)',
+  border: 'var(--detail-modal-border)',
+  shadow: 'var(--detail-modal-shadow)',
+  header: {
+    topbarBg: 'var(--detail-modal-topbar-bg)',
+    bg: 'var(--detail-modal-header-bg)',
+    text: 'var(--detail-modal-header-text)',
+    muted: 'var(--detail-modal-header-muted)',
+    dateBg: 'var(--detail-modal-date-bg)',
+    dateBorder: 'var(--detail-modal-date-border)',
+  },
+  rarityGradients: {
+    gold: 'var(--detail-modal-rarity-gold)',
+    purple: 'var(--detail-modal-rarity-purple)',
+    cyan: 'var(--detail-modal-rarity-cyan)',
+    emerald: 'var(--detail-modal-rarity-emerald)',
+  },
+  body: {
+    bg: 'var(--detail-modal-body-bg)',
+    cardBg: 'var(--detail-modal-card-bg)',
+    text: 'var(--detail-modal-text)',
+    muted: 'var(--detail-modal-muted)',
+    chipBg: 'var(--detail-modal-chip-bg)',
+    chipBorder: 'var(--detail-modal-chip-border)',
+    rowBg: 'var(--detail-modal-row-bg)',
+    rowHover: 'var(--detail-modal-row-hover)',
+  },
+};

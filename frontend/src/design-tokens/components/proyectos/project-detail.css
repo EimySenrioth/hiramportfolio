@@ -1,0 +1,17 @@
+:root {
+  /* Cuadros poligonales de la vista de detalle de proyecto */
+  --project-box-height: 44px;
+  --project-box-padding-x: 14px;
+  --project-box-gap: 10px;
+  --project-box-color: #ffffff;
+
+  /* Botones cápsula (Regresar / Repositorio) */
+  --project-btn-height: 40px;
+  --project-btn-min-width: 136px;
+  --project-btn-radius: 14px;
+  --project-btn-inner-radius: 11px;
+
+  /* Transición suave entre carrusel 5x2 y vista de detalle */
+  --project-transition-duration: 320ms;
+  --project-transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

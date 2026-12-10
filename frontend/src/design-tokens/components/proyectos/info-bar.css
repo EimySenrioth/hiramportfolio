@@ -1,0 +1,7 @@
+:root {
+  /* Barra informativa "De click en los iconos para mas informacion" (Opción B: hasta la 3.ª columna) */
+  --info-bar-width: clamp(290px, 43cqi, 355px);
+  --info-bar-height: 22px;
+  --info-bar-radius: var(--radius-pill);
+  --info-bar-font-size: 0.68rem;
+}

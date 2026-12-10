@@ -1,0 +1,46 @@
+:root {
+  /* Desnivel vertical de la diagonal que divide el lienzo superior y el polígono de Trayectoria */
+  --poly-slope-drop: clamp(24px, 3.2vw, 46px);
+  --poly-slope-angle: -1.85deg;
+
+  /* Corte inferior del fondo atmosférico fondow (termina exactamente sobre el polígono de Trayectoria) */
+  --poly-stage-bottom-cut: polygon(
+    0% 0%,
+    100% 0%,
+    100% calc(100% - var(--poly-slope-drop)),
+    0% 100%
+  );
+
+  /* Banda poligonal inclinada de lado a lado para Trayectoria */
+  --poly-trayectoria-band: polygon(
+    0% var(--poly-slope-drop),
+    100% 0%,
+    100% calc(100% - var(--poly-slope-drop)),
+    0% 100%
+  );
+
+  /* Estandarte de "Mi foto" que nace en la barra superior */
+  --poly-portrait-banner: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    0 100%
+  );
+
+  /* Tarjetas con esquinas biseladas estilo HUD */
+  --poly-card-chamfer: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+
+  /* Indicador romboidal en esquina de iconos (estilo Terminal) */
+  --poly-diamond: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+
+  /* Triángulo indicador derecho (▶) para archivos importantes del repositorio */
+  --poly-triangle-right: polygon(0% 0%, 100% 50%, 0% 100%);
+}

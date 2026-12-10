@@ -1,0 +1,27 @@
+import { DEFAULT_PROJECT_ICON, PROJECT_ICON_MAP } from '../../constants/projectIcons.js';
+import styles from './ProjectIconTile.module.css';
+
+export function ProjectIconTile({ project, onSelect }) {
+  const IconComponent = PROJECT_ICON_MAP[project.icon_key] || DEFAULT_PROJECT_ICON;
+
+  const badgeClass = project.is_private
+    ? styles.diamondPrivate
+    : project.status === 'En desarrollo'
+      ? styles.diamondWip
+      : styles.diamondLive;
+
+  return (
+    <button
+      type="button"
+      className={styles.iconTile}
+      onClick={() => onSelect?.(project)}
+      aria-label={`Ver detalle del proyecto ${project.title}`}
+    >
+      <span className={styles.iconGlyph}>
+        <span className={`${styles.statusDiamond} ${badgeClass}`} aria-hidden="true" />
+        <IconComponent size={44} strokeWidth={2.15} aria-hidden="true" />
+      </span>
+      <span className={styles.tileLabel}>{project.short_title || project.title}</span>
+    </button>
+  );
+}

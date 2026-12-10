@@ -1,0 +1,50 @@
+:root {
+  /* Paleta base del Fondo Espejo */
+  --mirror-azul-1: #1a2a55;
+  --mirror-azul-2: #0d1736;
+  --mirror-teal: #1d4a5a;
+  --mirror-morado: #3b2f7a;
+
+  /* Estandarte vertical de perfil (Terminal) */
+  --gradient-terminal-banner: linear-gradient(
+    180deg,
+    rgba(18, 33, 55, 0.94) 0%,
+    rgba(8, 19, 38, 0.9) 62%,
+    rgba(30, 22, 49, 0.86) 100%
+  );
+
+  /* Franjas inferiores de rareza / categoría en el modal de proyecto (Item Exchange) */
+  --gradient-rarity-profesional: linear-gradient(
+    180deg,
+    rgba(8, 19, 38, 0.12) 0%,
+    rgba(238, 237, 183, 0.38) 100%
+  );
+  --gradient-rarity-academico: linear-gradient(
+    180deg,
+    rgba(8, 19, 38, 0.12) 0%,
+    rgba(53, 199, 212, 0.38) 100%
+  );
+  --gradient-rarity-personal: linear-gradient(
+    180deg,
+    rgba(30, 22, 49, 0.2) 0%,
+    rgba(209, 106, 158, 0.4) 100%
+  );
+
+  /* Sombras y resplandores HUD */
+  --shadow-hud-panel: 0 18px 44px rgba(1, 1, 10, 0.46);
+  --shadow-pill: 0 4px 14px rgba(1, 1, 10, 0.32);
+  --glow-cyan: 0 0 18px rgba(21, 241, 218, 0.42);
+  --glow-blue: 0 0 14px rgba(98, 146, 204, 0.45);
+
+  /* Contornos luminosos estilo espejo/cristal (panel-main y panel-side) */
+  --border-panel-main: 2px solid rgba(255, 255, 255, 0.95);
+  --shadow-panel-main:
+    0 0 6px rgba(255, 255, 255, 0.9),
+    0 0 18px rgba(200, 220, 255, 0.55),
+    0 0 40px rgba(140, 170, 255, 0.35);
+
+  --border-panel-side: 1.5px solid rgba(255, 255, 255, 0.85);
+  --shadow-panel-side:
+    0 0 4px rgba(255, 255, 255, 0.6),
+    0 0 12px rgba(200, 220, 255, 0.35);
+}

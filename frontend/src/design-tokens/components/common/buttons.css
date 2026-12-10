@@ -1,0 +1,11 @@
+:root {
+  /* Botón claro estilo HUD (referencia Cancel Tracking): superficie marfil con grabado de arcos sutiles */
+  --btn-light-bg: linear-gradient(180deg, #eaebe6 0%, #dcded8 100%);
+  --btn-light-bg-hover: linear-gradient(180deg, #f5f6f2 0%, #e7e9e3 100%);
+  --btn-light-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%2324262b' stroke-opacity='0.09' stroke-width='1.1'%3E%3Cpath d='M-10 12 Q 45 24, 95 2'/%3E%3Cpath d='M-10 20 Q 52 34, 115 4'/%3E%3Ccircle cx='186' cy='22' r='34'/%3E%3Cline x1='220' y1='22' x2='240' y2='22'/%3E%3C/g%3E%3C/svg%3E");
+  --btn-light-color: #24262b;
+  --btn-light-border: 1px solid rgba(255, 255, 255, 0.72);
+  --btn-light-radius: 2px;
+  --btn-light-shadow: 0 2px 10px rgba(1, 1, 10, 0.28);
+  --btn-light-shadow-hover: 0 0 14px rgba(255, 255, 255, 0.38);
+}

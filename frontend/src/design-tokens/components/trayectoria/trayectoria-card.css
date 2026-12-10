@@ -1,0 +1,32 @@
+:root {
+  /* Dimensiones y espaciado de las cartas de Trayectoria (proporción vertical estilo Item Exchange) */
+  --traj-card-max-width: 265px;
+  --traj-card-body-min-height: 268px;
+  --traj-card-footer-height: 40px;
+  --traj-card-icon-size: 64px;
+  --traj-card-gap: 16px;
+
+  /* Cartas de Trayectoria estilo Item Exchange */
+  --traj-card-bg: linear-gradient(180deg, rgba(16, 19, 28, 0.92) 0%, rgba(12, 14, 22, 0.96) 100%);
+  --traj-card-border: 1px solid rgba(255, 255, 255, 0.16);
+  --traj-card-radius: 4px;
+  --traj-card-shadow: 0 12px 28px rgba(1, 1, 10, 0.48);
+
+  /* Recuadro blanco inferior ("Ir + campo") */
+  --traj-card-footer-bg: #f4f5f7;
+  --traj-card-footer-hover-bg: #ffffff;
+  --traj-card-footer-color: #14161c;
+
+  /* Degradados de rareza/categoría y línea luminosa sobre el pie blanco */
+  --traj-glow-gold: linear-gradient(180deg, transparent 35%, rgba(238, 237, 183, 0.28) 100%);
+  --traj-line-gold: #eeedb7;
+
+  --traj-glow-purple: linear-gradient(180deg, transparent 35%, rgba(169, 60, 137, 0.36) 100%);
+  --traj-line-purple: #c77dff;
+
+  --traj-glow-cyan: linear-gradient(180deg, transparent 35%, rgba(53, 199, 212, 0.34) 100%);
+  --traj-line-cyan: #35c7d4;
+
+  --traj-glow-emerald: linear-gradient(180deg, transparent 35%, rgba(95, 214, 144, 0.3) 100%);
+  --traj-line-emerald: #5fd690;
+}

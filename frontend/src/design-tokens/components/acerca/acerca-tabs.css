@@ -1,0 +1,19 @@
+:root {
+  /* Token exportable: Barra de navegación cuadrada con franjas diagonales estilo Endfield */
+  --acerca-tabs-bg: rgba(24, 27, 34, 0.54);
+  --acerca-tabs-stripes: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.065) 0px,
+    rgba(255, 255, 255, 0.065) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  --acerca-tabs-border: 1px solid rgba(255, 255, 255, 0.2);
+  --acerca-tabs-height: 62px;
+  --acerca-tab-radius: 0px;
+  --acerca-tab-color: rgba(240, 244, 250, 0.88);
+  --acerca-tab-hover-bg: rgba(255, 255, 255, 0.08);
+  --acerca-tab-active-bg: #f4eb2e;
+  --acerca-tab-active-color: #16181d;
+  --acerca-tab-active-shadow: 0 0 22px rgba(244, 235, 46, 0.35);
+}

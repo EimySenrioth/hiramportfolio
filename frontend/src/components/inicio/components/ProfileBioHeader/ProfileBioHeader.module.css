@@ -1,0 +1,93 @@
+.bio1Box {
+  position: relative;
+  background: transparent;
+  padding: 0.9rem 0.95rem;
+  margin-top: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.uidRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.uidText {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
+}
+
+.activeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-status-live);
+  box-shadow: 0 0 8px var(--color-status-live);
+}
+
+.uidAccentBar {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent-berry), var(--color-accent-cyan));
+}
+
+.devName {
+  font-size: clamp(1rem, 1.3vw, 1.22rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.bio1Summary {
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+  line-height: 1.42;
+}
+
+.cvActionWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  margin-top: 0.15rem;
+}
+
+.cvButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.9rem;
+  border-radius: var(--btn-light-radius);
+  background-image: var(--btn-light-texture), var(--btn-light-bg);
+  background-size: 100% 100%, 100% 100%;
+  border: var(--btn-light-border);
+  box-shadow: var(--btn-light-shadow);
+  color: var(--btn-light-color);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: background-image 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cvButton:hover {
+  background-image: var(--btn-light-texture), var(--btn-light-bg-hover);
+  box-shadow: var(--btn-light-shadow-hover);
+}
+
+.cvMeta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-accent-champagne);
+  text-align: center;
+}
+
+@media (max-width: 1040px) {
+  .bio1Box {
+    margin-top: 0;
+  }
+}

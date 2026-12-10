@@ -1,0 +1,43 @@
+.wrapper {
+  position: relative;
+  z-index: var(--z-trajectory-polygon);
+  width: 100%;
+  margin-top: calc(var(--section-poly-slope-drop) * -1);
+  margin-bottom: calc(var(--section-poly-slope-drop) * -1);
+}
+
+.polygonBand {
+  position: relative;
+  width: 100%;
+  height: var(--section-poly-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.borderLines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: var(--section-poly-shadow);
+}
+
+.polygonShape {
+  fill: var(--section-poly-fill);
+  stroke: var(--section-poly-stroke);
+}
+
+.accentLine {
+  stroke: var(--section-poly-accent-line);
+}
+
+.title {
+  position: relative;
+  z-index: 2;
+  font-size: var(--text-polygon-title);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--section-poly-title-color);
+  transform: rotate(var(--section-poly-slope-angle));
+}

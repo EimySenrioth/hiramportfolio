@@ -1,0 +1,17 @@
+:root {
+  /* Banner informativo de Trayectoria (estilo Wuthering Waves Act Header) */
+  --traj-banner-bg: linear-gradient(
+    90deg,
+    rgba(28, 27, 24, 0.94) 0%,
+    rgba(16, 17, 20, 0.95) 55%,
+    rgba(24, 26, 30, 0.92) 100%
+  );
+  --traj-banner-border: 1px solid rgba(255, 255, 255, 0.22);
+  --traj-banner-accent: #e5d5a7;
+  --traj-banner-accent-soft: rgba(229, 213, 167, 0.26);
+  --traj-banner-title-color: #ffffff;
+  --traj-banner-subtitle-color: rgba(215, 220, 228, 0.82);
+  --traj-banner-height: 82px;
+  --traj-banner-radius: 2px;
+  --traj-banner-max-width: calc(var(--traj-card-max-width) * 3 + var(--traj-card-gap) * 2);
+}

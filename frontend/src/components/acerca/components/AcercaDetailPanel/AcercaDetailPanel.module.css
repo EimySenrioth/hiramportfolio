@@ -1,0 +1,154 @@
+.panel {
+  padding: 0.25rem 0.25rem 0.75rem;
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 290px;
+}
+
+/* Línea 1: separador horizontal limpio bajo el encabezado */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--acerca-detail-line-color);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.72rem);
+  font-weight: 600;
+  color: var(--acerca-detail-title-color);
+  line-height: 1.2;
+}
+
+.metaRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.metaLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.authorLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--acerca-detail-text-color);
+}
+
+.diamondIcon {
+  color: var(--acerca-detail-title-color);
+  flex-shrink: 0;
+}
+
+.dateText {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--acerca-detail-meta-color);
+}
+
+.statusPill {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--acerca-detail-pill-bg);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--acerca-detail-pill-color);
+}
+
+/* Contenido + enredadera vertical serpenteante con rosas a la derecha */
+.bodyWithRail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.bodyContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.roseVine {
+  width: 48px;
+  height: 100%;
+  min-height: 210px;
+  max-height: 290px;
+  align-self: center;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--acerca-detail-text-color);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.highlightList {
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.highlightBar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.58rem 0.85rem;
+  background: var(--acerca-detail-bar-bg);
+  color: var(--acerca-detail-text-color);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.highlightBar:hover {
+  background: var(--acerca-detail-bar-hover);
+}
+
+.barIcon,
+.barChevron {
+  flex-shrink: 0;
+  opacity: 0.88;
+}
+
+.barText {
+  flex: 1;
+}
+
+.bottomRule {
+  position: relative;
+  margin-top: 0.35rem;
+  height: 1px;
+  background: var(--acerca-detail-line-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottomDiamond {
+  width: 7px;
+  height: 7px;
+  background: var(--acerca-detail-title-color);
+  transform: rotate(45deg);
+}

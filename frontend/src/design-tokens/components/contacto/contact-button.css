@@ -1,0 +1,13 @@
+:root {
+  /* Token exportable: Botón estilo referencia Community (insignia izquierda + píldora dorada) */
+  --contact-btn-height: 46px;
+  --contact-btn-radius: 999px;
+  --contact-btn-icon-size: 46px;
+  --contact-btn-icon-radius: 12px;
+  --contact-btn-bg: linear-gradient(180deg, #e5e8a4 0%, #cfd67b 55%, #bdc568 100%);
+  --contact-btn-bg-hover: linear-gradient(180deg, #eff2b4 0%, #dce28b 55%, #cbd376 100%);
+  --contact-btn-border: 1.5px solid #4c5328;
+  --contact-btn-inset: inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(76, 83, 40, 0.25);
+  --contact-btn-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  --contact-btn-color: #161910;
+}

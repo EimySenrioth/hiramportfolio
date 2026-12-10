@@ -1,0 +1,37 @@
+@keyframes fadeCards {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, var(--traj-card-max-width)));
+  justify-content: center;
+  justify-items: center;
+  gap: var(--traj-card-gap);
+  animation: fadeCards var(--project-transition-duration) var(--project-transition-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid {
+    animation: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, var(--traj-card-max-width)));
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: minmax(0, var(--traj-card-max-width));
+  }
+}

@@ -1,0 +1,227 @@
+.cardStack {
+  position: relative;
+  width: 100%;
+}
+
+/* Doble tarjeta de fondo desplazada y ligeramente inclinada (referencia Community) */
+.backLayer {
+  position: absolute;
+  inset: 14px -10px -10px 12px;
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgba(188, 198, 118, 0.58) 0%, rgba(124, 138, 74, 0.42) 100%);
+  border: 1px solid rgba(229, 232, 164, 0.32);
+  transform: rotate(1.6deg);
+  pointer-events: none;
+}
+
+.frontCard {
+  position: relative;
+  z-index: 1;
+  padding: 1.6rem 1.55rem 1.55rem;
+  border-radius: 14px;
+  background: rgba(16, 20, 30, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.formHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.formKicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-champagne);
+}
+
+.formTitle {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.fieldsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Barra/polígono de campo consumiendo el token exportable contactFieldTokens */
+.fieldBar {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.85rem;
+  min-height: var(--contact-field-min-height);
+  padding: 0.5rem 1rem;
+  background: var(--contact-field-bg);
+  border: var(--contact-field-border);
+  border-radius: var(--contact-field-radius);
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.fieldBar:hover {
+  background: var(--contact-field-bg-hover);
+}
+
+.fieldBar:focus-within {
+  background: var(--contact-field-bg-focus);
+  border: var(--contact-field-focus-border);
+}
+
+.fieldBarTextarea {
+  align-items: flex-start;
+  padding-block: 0.75rem;
+}
+
+.fieldLabel {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--contact-field-label-color);
+  white-space: nowrap;
+}
+
+.fieldInput,
+.fieldSelect,
+.fieldTextarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--contact-field-input-color);
+  font-size: 0.92rem;
+  font-weight: 500;
+  outline: none;
+}
+
+.fieldInput::placeholder,
+.fieldTextarea::placeholder {
+  color: var(--contact-field-placeholder-color);
+}
+
+.fieldTextarea {
+  resize: vertical;
+  min-height: 88px;
+  line-height: 1.45;
+}
+
+.selectWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.fieldSelect {
+  appearance: none;
+  padding-right: 1.6rem;
+  cursor: pointer;
+}
+
+.selectOption {
+  background: #141822;
+  color: #ffffff;
+}
+
+.selectChevron {
+  position: absolute;
+  right: 0;
+  color: var(--contact-field-label-color);
+  pointer-events: none;
+}
+
+.feedback {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.feedbackSuccess {
+  color: #a9f0c4;
+}
+
+.feedbackError {
+  color: #ffb4b4;
+}
+
+.submitRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.15rem;
+}
+
+/* Botón de envío consumiendo contactButtonTokens */
+.submitBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--contact-btn-height);
+  padding: 0 1.4rem 0 0;
+  border-radius: var(--contact-btn-radius);
+  background: var(--contact-btn-bg);
+  border: var(--contact-btn-border);
+  box-shadow: var(--contact-btn-inset), var(--contact-btn-shadow);
+  color: var(--contact-btn-color);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: var(--contact-btn-bg-hover);
+}
+
+.submitBtn:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+
+.submitIconBadge {
+  width: var(--contact-btn-icon-size);
+  height: var(--contact-btn-icon-size);
+  border-radius: var(--contact-btn-icon-radius);
+  background: #181c26;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.submitLabel {
+  padding-right: 0.25rem;
+}
+
+@media (max-width: 560px) {
+  .fieldBar {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .submitRow {
+    justify-content: stretch;
+  }
+
+  .submitBtn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .submitLabel {
+    flex: 1;
+    text-align: center;
+  }
+}

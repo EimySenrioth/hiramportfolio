@@ -1,0 +1,49 @@
+.pageRoot {
+  min-height: 100vh;
+  background-color: var(--color-bg-canvas);
+  display: flex;
+  flex-direction: column;
+}
+
+.mirrorStage {
+  position: relative;
+  z-index: var(--z-stage);
+  width: 100%;
+  clip-path: var(--poly-stage-bottom-cut);
+  padding-bottom: calc(var(--poly-slope-drop) + 2.25rem);
+}
+
+/* Misma rejilla exacta (--layout-left-col) que Navbar para alinear la línea vertical con "Inicio" */
+.splitViewport {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: var(--layout-left-col) minmax(0, 1fr);
+  align-items: start;
+}
+
+.leftColumn {
+  min-width: 0;
+  position: relative;
+  z-index: var(--z-inicio-panel);
+}
+
+.rightColumn {
+  min-width: 0;
+  position: relative;
+  z-index: var(--z-proyectos);
+  padding: 1.65rem clamp(1rem, 2.2vw, 2rem) 0.5rem 1.5rem;
+  align-self: center;
+}
+
+@media (max-width: 1040px) {
+  .splitViewport {
+    grid-template-columns: 1fr;
+    padding: 1.25rem 1rem 0.5rem;
+    gap: 1.5rem;
+  }
+
+  .rightColumn {
+    padding: 0.5rem 0;
+  }
+}

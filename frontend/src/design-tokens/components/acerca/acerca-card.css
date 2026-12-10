@@ -1,0 +1,16 @@
+:root {
+  /* Token exportable: Tarjetas cuadradas estilo Endfield (Valley Reboot) */
+  --acerca-card-bg: rgba(16, 19, 26, 0.82);
+  --acerca-card-border: 1px solid rgba(255, 255, 255, 0.22);
+  --acerca-card-radius: 2px;
+  --acerca-card-accent: #f2e61d;
+  --acerca-card-active-border: 1px solid rgba(242, 230, 29, 0.72);
+  --acerca-card-active-glow: linear-gradient(
+    90deg,
+    rgba(242, 230, 29, 0.34) 0%,
+    rgba(242, 230, 29, 0.08) 42%,
+    rgba(16, 19, 26, 0.88) 100%
+  );
+  --acerca-card-title-color: #ffffff;
+  --acerca-card-meta-color: rgba(210, 218, 230, 0.76);
+}

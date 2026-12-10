@@ -1,0 +1,13 @@
+:root {
+  /* Token exportable: Polígono/barra de campo de formulario (estilo HUD Base Drop Rate) */
+  --contact-field-min-height: 50px;
+  --contact-field-bg: rgba(94, 110, 126, 0.42);
+  --contact-field-bg-hover: rgba(108, 126, 144, 0.52);
+  --contact-field-bg-focus: rgba(114, 134, 154, 0.62);
+  --contact-field-border: 1px solid rgba(255, 255, 255, 0.16);
+  --contact-field-focus-border: 1px solid rgba(229, 232, 164, 0.72);
+  --contact-field-label-color: #fbfdfe;
+  --contact-field-input-color: #ffffff;
+  --contact-field-placeholder-color: rgba(235, 242, 248, 0.62);
+  --contact-field-radius: 2px;
+}

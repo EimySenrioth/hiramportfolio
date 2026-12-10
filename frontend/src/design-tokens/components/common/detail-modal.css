@@ -1,0 +1,54 @@
+:root {
+  /* Token exportable: Modal de detalle de tarjeta (estilo Item Detail) */
+  --detail-modal-backdrop: rgba(6, 9, 16, 0.72);
+  --detail-modal-max-width: 396px;
+  --detail-modal-radius: 12px;
+  --detail-modal-border: 1px solid rgba(255, 255, 255, 0.16);
+  --detail-modal-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+
+  /* Header oscuro */
+  --detail-modal-topbar-bg: #181a1f;
+  --detail-modal-header-bg: #14161b;
+  --detail-modal-header-text: #ffffff;
+  --detail-modal-header-muted: rgba(255, 255, 255, 0.72);
+  --detail-modal-date-bg: rgba(12, 14, 18, 0.85);
+  --detail-modal-date-border: 1px solid rgba(255, 255, 255, 0.14);
+
+  /* Gradientes de rareza en el header */
+  --detail-modal-rarity-gold: linear-gradient(
+    180deg,
+    rgba(24, 24, 28, 0.96) 0%,
+    rgba(130, 74, 14, 0.82) 72%,
+    rgba(182, 108, 18, 0.92) 100%
+  );
+  --detail-modal-rarity-purple: linear-gradient(
+    180deg,
+    rgba(24, 24, 28, 0.96) 0%,
+    rgba(92, 46, 138, 0.82) 72%,
+    rgba(132, 68, 192, 0.92) 100%
+  );
+  --detail-modal-rarity-cyan: linear-gradient(
+    180deg,
+    rgba(24, 24, 28, 0.96) 0%,
+    rgba(24, 96, 128, 0.82) 72%,
+    rgba(42, 148, 188, 0.92) 100%
+  );
+  --detail-modal-rarity-emerald: linear-gradient(
+    180deg,
+    rgba(24, 24, 28, 0.96) 0%,
+    rgba(22, 106, 78, 0.82) 72%,
+    rgba(36, 156, 114, 0.92) 100%
+  );
+
+  /* Cuerpo claro */
+  --detail-modal-body-bg: #d9dbe0;
+  --detail-modal-card-bg: #eceef2;
+  --detail-modal-text: #181a1f;
+  --detail-modal-muted: #5a606d;
+
+  /* Chips de tecnologías y filas desplegables */
+  --detail-modal-chip-bg: #e4e6eb;
+  --detail-modal-chip-border: 1px solid rgba(24, 26, 31, 0.12);
+  --detail-modal-row-bg: #e7e9ee;
+  --detail-modal-row-hover: #f2f3f6;
+}

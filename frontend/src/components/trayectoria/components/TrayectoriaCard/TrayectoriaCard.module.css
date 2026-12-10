@@ -1,0 +1,116 @@
+.card {
+  width: 100%;
+  max-width: var(--traj-card-max-width);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--traj-card-radius);
+  border: var(--traj-card-border);
+  box-shadow: var(--traj-card-shadow);
+  overflow: hidden;
+  background: var(--traj-card-bg);
+}
+
+.cardBody {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: var(--traj-card-body-min-height);
+  padding: 0.85rem 1rem 0.95rem;
+  border: none;
+  border-bottom: 3px solid var(--traj-line-cyan);
+  background-color: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cardBody:focus-visible {
+  outline: 2px solid var(--color-accent-champagne);
+  outline-offset: -2px;
+}
+
+.rarityGold {
+  background-image: var(--traj-glow-gold);
+  border-bottom-color: var(--traj-line-gold);
+}
+
+.rarityPurple {
+  background-image: var(--traj-glow-purple);
+  border-bottom-color: var(--traj-line-purple);
+}
+
+.rarityCyan {
+  background-image: var(--traj-glow-cyan);
+  border-bottom-color: var(--traj-line-cyan);
+}
+
+.rarityEmerald {
+  background-image: var(--traj-glow-emerald);
+  border-bottom-color: var(--traj-line-emerald);
+}
+
+.dateRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.iconStage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.iconGlyph {
+  font-size: var(--traj-card-icon-size);
+  line-height: 1;
+  color: #ffffff;
+  filter: drop-shadow(0 6px 16px rgba(1, 1, 10, 0.65));
+}
+
+.metaBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.subtitle {
+  font-size: 0.78rem;
+  color: rgba(205, 213, 222, 0.88);
+}
+
+.title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+/* Recuadro blanco inferior ("Ir + campo") */
+.footerCta {
+  min-height: var(--traj-card-footer-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--traj-card-footer-bg);
+  color: var(--traj-card-footer-color);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: background-color 0.16s ease;
+}
+
+.footerCta:hover {
+  background: var(--traj-card-footer-hover-bg);
+}

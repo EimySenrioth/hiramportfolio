@@ -1,0 +1,132 @@
+.header {
+  position: relative;
+  z-index: var(--z-header);
+  width: 100%;
+  height: var(--layout-header-height);
+  background: rgba(13, 23, 54, 0.58);
+  backdrop-filter: blur(10px);
+}
+
+/* Usa exactamente la misma rejilla que splitViewport para que "Inicio" empiece justo después de la línea */
+.innerGrid {
+  max-width: var(--layout-max-width);
+  height: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: var(--layout-left-col) minmax(0, 1fr);
+  align-items: center;
+}
+
+.leftHeaderSpacer {
+  height: 100%;
+}
+
+.nav {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(1rem, 2.2vw, 2rem) 0 0.85rem;
+}
+
+/* Línea inferior del header: se afina progresivamente al llegar al encuentro con la línea vertical */
+.nav::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.9) 56px,
+    rgba(255, 255, 255, 0.9) 92%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  clip-path: polygon(0% 50%, 56px 0%, 100% 0%, 100% 100%, 56px 100%);
+  filter:
+    drop-shadow(0 0 4px rgba(255, 255, 255, 0.65))
+    drop-shadow(0 0 10px rgba(200, 220, 255, 0.35));
+  pointer-events: none;
+}
+
+.navList {
+  width: auto;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(1.4rem, 2.8vw, 2.5rem);
+}
+
+.navLink {
+  position: relative;
+  font-size: clamp(0.95rem, 1.2vw, 1.12rem);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  padding: 0.25rem 0.1rem;
+  white-space: nowrap;
+  transition: color 0.16s ease;
+}
+
+.navLink:hover {
+  color: var(--color-accent-cyan);
+}
+
+.navLinkActive {
+  font-weight: 600;
+}
+
+.navLinkActive::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--color-accent-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+@media (max-width: 1040px) {
+  .header {
+    height: auto;
+    min-height: var(--layout-header-height);
+    padding: 0.6rem 1rem;
+  }
+
+  .innerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .leftHeaderSpacer {
+    display: none;
+  }
+
+  .nav {
+    padding: 0 0 0.45rem;
+  }
+
+  .nav::after {
+    left: 0;
+    clip-path: none;
+  }
+
+  .navList {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .navLink {
+    font-size: 0.88rem;
+  }
+
+  .navList {
+    gap: 0.45rem 0.95rem;
+  }
+}

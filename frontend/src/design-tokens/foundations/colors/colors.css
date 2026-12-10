@@ -1,0 +1,51 @@
+:root {
+  /* Base Oscura & Superficies (Imagen 2 - Furina + Imagen 1 #15) */
+  --color-bg-abyss: #01010a;
+  --color-bg-canvas: #060811;
+  --color-bg-primary: #081326;
+  --color-bg-violet: #1e1631;
+  --color-bg-surface: #122137;
+  --color-bg-elevated: #132745;
+  --color-bg-highlight: #1c385f;
+  --color-bg-slate: #3d444e;
+  --color-bg-smoke: #585961;
+  --color-bg-warm-stone: #b3aca6;
+
+  /* Paneles HUD translúcidos estilo Terminal (1 (2).png) */
+  --color-hud-panel: rgba(8, 19, 38, 0.8);
+  --color-hud-panel-strong: rgba(6, 8, 17, 0.88);
+  --color-hud-box: rgba(18, 33, 55, 0.72);
+  --color-hud-row: rgba(6, 8, 17, 0.54);
+  --color-hud-navbar: rgba(18, 20, 50, 0.78);
+
+  /* Bordes y Líneas HUD */
+  --color-border-subtle: rgba(56, 91, 128, 0.48);
+  --color-border-gold: rgba(238, 237, 183, 0.32);
+  --color-border-light: rgba(251, 253, 254, 0.18);
+  --color-border-cyan: rgba(53, 199, 212, 0.55);
+
+  /* Jerarquía Tipográfica */
+  --color-text-primary: #fbfdfe;
+  --color-text-secondary: #cdd5de;
+  --color-text-muted: #a4b1c8;
+  --color-text-ink: #081326;
+
+  /* Acentos Interactivos y Estados (Imagen 1 - Cyan/Glitch + Imagen 2 Hydro) */
+  --color-accent-cyan: #35c7d4;
+  --color-accent-neon: #15f1da;
+  --color-accent-mint: #04fad7;
+  --color-accent-blue: #6292cc;
+  --color-accent-glitch: #d720d5;
+  --color-accent-berry: #d16a9e;
+  --color-accent-champagne: #eeedb7;
+  --color-accent-rose: #eac2cd;
+
+  /* Estados Semánticos */
+  --color-status-live: #5fd690;
+  --color-status-wip: #eeedb7;
+  --color-status-private: #eac2cd;
+
+  /* Cápsula / Píldora estilo Item Exchange */
+  --color-pill-bg: rgba(251, 253, 254, 0.94);
+  --color-pill-text: #081326;
+}

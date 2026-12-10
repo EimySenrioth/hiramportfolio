@@ -1,0 +1,10 @@
+:root {
+  /* Polígono de tecnología seleccionada en PC (referencia "Wild Heart's Return") */
+  --tech-selected-bg: linear-gradient(90deg, #dfe0ea 0%, #f2f3ef 22%, #e9ebe7 100%);
+  --tech-selected-color: #24262b;
+  --tech-selected-outer-border: 1px solid rgba(255, 255, 255, 0.92);
+  --tech-selected-inner-border: 1px solid rgba(28, 32, 42, 0.42);
+  --tech-selected-radius: 3px;
+  --tech-selected-scale: 1.06;
+  --tech-selected-shadow: 0 6px 18px rgba(1, 1, 10, 0.42);
+}

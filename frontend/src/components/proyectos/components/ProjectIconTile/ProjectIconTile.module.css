@@ -1,0 +1,54 @@
+.iconTile {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0.35rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.iconGlyph {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  filter: drop-shadow(0 2px 8px rgba(1, 1, 10, 0.55));
+}
+
+.statusDiamond {
+  position: absolute;
+  top: -2px;
+  right: -6px;
+  width: 9px;
+  height: 9px;
+  clip-path: var(--poly-diamond);
+}
+
+.diamondLive {
+  display: none;
+}
+
+.diamondWip {
+  background: #e05252;
+}
+
+.diamondPrivate {
+  background: var(--color-accent-berry);
+}
+
+.tileLabel {
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.25;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(1, 1, 10, 0.72);
+}

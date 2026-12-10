@@ -1,0 +1,108 @@
+.centerColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.projectHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.projectIconWrap {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 8px rgba(1, 1, 10, 0.55));
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.projectTitle {
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.projectDate {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+}
+
+.descriptionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.descriptionHeading {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.descriptionText {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.55;
+}
+
+.actionsRow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+
+.actionBtn {
+  position: relative;
+  min-width: var(--project-btn-min-width);
+  height: var(--project-btn-height);
+  padding: 0 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: var(--surface-black-glass);
+  backdrop-filter: blur(8px);
+  border: var(--outline-double-white-outer);
+  border-radius: var(--project-btn-radius);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.actionBtn::before {
+  content: '';
+  position: absolute;
+  inset: var(--outline-double-white-gap);
+  border: var(--outline-double-white-inner);
+  border-radius: var(--project-btn-inner-radius);
+  pointer-events: none;
+}
+
+.actionBtn:hover {
+  background: var(--surface-black-glass-hover);
+}
+
+.actionBtnPrivate {
+  cursor: default;
+  opacity: 0.78;
+}

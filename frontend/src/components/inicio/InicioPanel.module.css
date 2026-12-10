@@ -1,0 +1,68 @@
+.panel {
+  container-type: inline-size;
+  position: relative;
+  z-index: var(--z-inicio-panel);
+  background: var(--color-hud-panel);
+  backdrop-filter: blur(14px);
+  padding: 0 1.35rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* Contorno inferior brillante del panel izquierdo */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.95);
+  filter:
+    drop-shadow(0 0 4px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 0 14px rgba(200, 220, 255, 0.55));
+}
+
+/* Línea divisoria vertical derecha: se afina progresivamente hacia arriba al encontrarse con el header */
+.panel::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 0;
+  bottom: 0;
+  width: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.95) 56px,
+    rgba(255, 255, 255, 0.95) 100%
+  );
+  clip-path: polygon(50% 0%, 100% 56px, 100% 100%, 0% 100%, 0% 56px);
+  filter:
+    drop-shadow(0 0 4px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 0 14px rgba(200, 220, 255, 0.55));
+}
+
+.topSplit {
+  display: grid;
+  grid-template-columns: minmax(180px, 56%) minmax(0, 44%);
+  gap: 1.15rem;
+  align-items: end;
+}
+
+@media (max-width: 1040px) {
+  .panel {
+    padding-top: 1.15rem;
+  }
+
+  .panel::after {
+    display: none;
+  }
+}
+
+@container (max-width: 440px) {
+  .topSplit {
+    grid-template-columns: 1fr;
+  }
+}

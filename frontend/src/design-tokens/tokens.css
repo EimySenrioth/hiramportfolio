@@ -1,0 +1,24 @@
+/* Foundations */
+@import './foundations/typography/typography.css';
+@import './foundations/colors/colors.css';
+@import './foundations/surfaces/gradients.css';
+@import './foundations/surfaces/outlines.css';
+@import './foundations/shapes/polygons.css';
+@import './foundations/layout/layers.css';
+
+/* Component Tokens (espejo de src/components/) */
+@import './components/common/buttons.css';
+@import './components/common/pill-nav-bar.css';
+@import './components/common/detail-modal.css';
+@import './components/common/section-polygon.css';
+@import './components/proyectos/info-bar.css';
+@import './components/proyectos/project-detail.css';
+@import './components/proyectos/tech-selected-card.css';
+@import './components/inicio/stat-row.css';
+@import './components/trayectoria/trayectoria-card.css';
+@import './components/trayectoria/trayectoria-banner.css';
+@import './components/contacto/contact-button.css';
+@import './components/contacto/contact-field.css';
+@import './components/acerca/acerca-tabs.css';
+@import './components/acerca/acerca-card.css';
+@import './components/acerca/acerca-detail.css';

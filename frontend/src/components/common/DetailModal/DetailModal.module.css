@@ -1,0 +1,314 @@
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 1000);
+  padding: 1.5rem 1rem;
+  background: var(--detail-modal-backdrop, rgba(6, 9, 16, 0.72));
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+.closeBtn {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.closeBtn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: scale(1.06);
+}
+
+.closeBtn:focus-visible {
+  outline: 2px solid var(--color-accent-champagne);
+  outline-offset: 2px;
+}
+
+.modalCard {
+  width: 100%;
+  max-width: var(--detail-modal-max-width, 396px);
+  border-radius: var(--detail-modal-radius, 12px);
+  border: var(--detail-modal-border, 1px solid rgba(255, 255, 255, 0.16));
+  box-shadow: var(--detail-modal-shadow, 0 24px 60px rgba(0, 0, 0, 0.6));
+  overflow: hidden;
+  background: var(--detail-modal-body-bg, #d9dbe0);
+  animation: modalFadeIn 0.2s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modalCard {
+    animation: none;
+  }
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1rem;
+  background: var(--detail-modal-topbar-bg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.topEmblem {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--detail-modal-header-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topCategory {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--detail-modal-header-muted);
+  letter-spacing: 0.02em;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.15rem 1.25rem;
+  background: var(--detail-modal-header-bg);
+  color: var(--detail-modal-header-text);
+}
+
+.rarityGold {
+  background: var(--detail-modal-rarity-gold);
+}
+
+.rarityPurple {
+  background: var(--detail-modal-rarity-purple);
+}
+
+.rarityCyan {
+  background: var(--detail-modal-rarity-cyan);
+}
+
+.rarityEmerald {
+  background: var(--detail-modal-rarity-emerald);
+}
+
+.iconRing {
+  flex-shrink: 0;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: rgba(14, 16, 22, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconGlyph {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.headerMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--detail-modal-header-text);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--detail-modal-header-muted);
+}
+
+.datePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--detail-modal-date-bg);
+  border: var(--detail-modal-date-border);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.body {
+  padding: 1rem;
+  background: var(--detail-modal-body-bg);
+  color: var(--detail-modal-text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.descriptionCard {
+  padding: 0.85rem 0.95rem;
+  border-radius: 8px;
+  background: var(--detail-modal-card-bg);
+}
+
+.descriptionText {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--detail-modal-text);
+}
+
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sectionLabel {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--detail-modal-muted);
+  padding-inline: 0.2rem;
+}
+
+.techList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.techChip {
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: var(--detail-modal-chip-bg);
+  border: var(--detail-modal-chip-border);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--detail-modal-text);
+}
+
+.dropdown {
+  border-radius: 10px;
+  background: var(--detail-modal-row-bg);
+  overflow: hidden;
+  transition: background 0.15s ease;
+}
+
+.dropdown[open] {
+  background: var(--detail-modal-row-hover);
+}
+
+.dropdownSummary {
+  list-style: none;
+  padding: 0.7rem 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--detail-modal-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.dropdownSummary::-webkit-details-marker {
+  display: none;
+}
+
+.dropdownSummary:hover {
+  background: var(--detail-modal-row-hover);
+}
+
+.dropdownChevron {
+  flex-shrink: 0;
+  color: var(--detail-modal-muted);
+  transition: transform 0.18s ease;
+}
+
+.dropdown[open] .dropdownChevron {
+  transform: rotate(90deg);
+}
+
+.dropdownContent {
+  padding: 0 0.95rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border-top: 1px solid rgba(24, 26, 31, 0.08);
+}
+
+.dropdownList {
+  margin: 0.65rem 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--detail-modal-text);
+}
+
+.externalLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1f4b99;
+  text-decoration: none;
+}
+
+.externalLink:hover {
+  text-decoration: underline;
+}
+
+.dismissHint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.62);
+  pointer-events: none;
+}

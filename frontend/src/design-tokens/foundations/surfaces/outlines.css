@@ -1,0 +1,33 @@
+:root {
+  /* Delineado dorado/champán estilo HUD (referencia Utterance of Marvels) */
+  --outline-gold-width: 1.5px;
+  --outline-gold-bottom-width: 2px;
+  --outline-gold-gradient: linear-gradient(
+    180deg,
+    rgba(214, 194, 134, 0.62) 0%,
+    rgba(168, 152, 106, 0.36) 58%,
+    rgba(238, 237, 183, 0.95) 100%
+  );
+  --outline-gold-bottom: linear-gradient(
+    90deg,
+    rgba(196, 176, 120, 0.45) 0%,
+    #eeedb7 50%,
+    rgba(196, 176, 120, 0.45) 100%
+  );
+  --outline-gold-glow: drop-shadow(0 0 6px rgba(238, 237, 183, 0.24));
+
+  /* Vidrio negro transparente + Delineado doble blanco (referencia cuadros de proyecto) */
+  --surface-black-glass: rgba(6, 8, 14, 0.64);
+  --surface-black-glass-hover: rgba(16, 20, 32, 0.8);
+  --outline-double-white-outer: 1px solid rgba(255, 255, 255, 0.88);
+  --outline-double-white-inner: 1px solid rgba(255, 255, 255, 0.42);
+  --outline-double-white-gap: 3px;
+  --outline-double-white-radius: 4px;
+  --outline-double-white-inner-radius: 2px;
+
+  /* Delineado negro + superficie oscura mate (referencia barra cápsula móvil) */
+  --surface-pill-dark: #141416;
+  --outline-black-outer: 2px solid #000000;
+  --outline-black-inner: 1px solid rgba(255, 255, 255, 0.08);
+  --outline-black-shadow: 0 8px 22px rgba(0, 0, 0, 0.58);
+}

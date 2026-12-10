@@ -1,0 +1,263 @@
+.cardStack {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  margin-inline: auto;
+}
+
+.backLayer {
+  position: absolute;
+  inset: 14px 10px -8px -12px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(188, 198, 118, 0.72) 0%, rgba(140, 152, 82, 0.55) 100%);
+  border: 1px solid rgba(229, 232, 164, 0.35);
+  transform: rotate(-2.2deg);
+  pointer-events: none;
+}
+
+.frontCard {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem 1.45rem 1.4rem;
+  border-radius: 14px;
+  background: rgba(235, 238, 242, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
+  color: #181a1f;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.eyebrowRow {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px dashed rgba(24, 26, 31, 0.28);
+  padding-bottom: 0.4rem;
+}
+
+.eyebrow {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #181a1f;
+  letter-spacing: 0.02em;
+}
+
+.headerBanner {
+  padding: 0.95rem 1.05rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #c6ce78 0%, #b3bc66 100%);
+  border: 1px solid rgba(76, 83, 40, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bannerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bannerKicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.sparkleIcon {
+  color: #fffde0;
+}
+
+.bannerTitle {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(48, 54, 22, 0.45);
+}
+
+.bannerSubPill {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin: 0.45rem -4.2rem -0.25rem 2.6rem;
+  padding: 0.38rem 0.5rem 0.38rem 0.85rem;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #b8c264 0%, #c8d174 84%, #e65578 100%);
+  border: 1px solid rgba(76, 83, 40, 0.32);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #252b12;
+}
+
+.pinBadge {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ff3b6b;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(255, 59, 107, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(28deg);
+}
+
+@media (max-width: 900px) {
+  .bannerSubPill {
+    margin: 0.45rem -1.25rem -0.2rem 1.8rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .bannerSubPill {
+    margin: 0.45rem -0.65rem -0.2rem 0.8rem;
+  }
+}
+
+.avatarSpeechRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.avatarRing {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  margin-left: -2.6rem;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #d7df86 0%, #9fa854 100%);
+  box-shadow: 0 0 0 4px rgba(198, 206, 120, 0.34), 0 8px 18px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .avatarRing {
+    width: 64px;
+    height: 64px;
+    margin-left: -1.15rem;
+  }
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  background: #181a1f;
+}
+
+.speechBubble {
+  position: relative;
+  flex: 1;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  background: #f5f7fa;
+  border: 1.5px solid #2b303a;
+}
+
+.speechBubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  background: #f5f7fa;
+  border-left: 1.5px solid #2b303a;
+  border-bottom: 1.5px solid #2b303a;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.speechText {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #181a1f;
+}
+
+.channelList {
+  width: 100%;
+  max-width: 280px;
+  margin: 0.25rem auto 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Botón consumiendo el token exportable contactButtonTokens */
+.actionBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: var(--contact-btn-height);
+  padding: 0 1.1rem 0 0;
+  border-radius: var(--contact-btn-radius);
+  background: var(--contact-btn-bg);
+  border: var(--contact-btn-border);
+  box-shadow: var(--contact-btn-inset), var(--contact-btn-shadow);
+  color: var(--contact-btn-color);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.actionBtn:hover {
+  background: var(--contact-btn-bg-hover);
+  transform: translateY(-2px);
+}
+
+.actionBtn:active {
+  transform: translateY(0);
+}
+
+.iconBadge {
+  flex-shrink: 0;
+  width: var(--contact-btn-icon-size);
+  height: var(--contact-btn-icon-size);
+  border-radius: var(--contact-btn-icon-radius);
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnLabel {
+  flex: 1;
+  text-align: center;
+}
+
+.btnExternal {
+  flex-shrink: 0;
+  opacity: 0.72;
+}
+
+.footerNote {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #5a606d;
+}

@@ -1,0 +1,95 @@
+.bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-pill-dark);
+  border: var(--outline-black-outer);
+  border-radius: var(--pill-bar-radius);
+  box-shadow: var(--outline-black-shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.horizontal {
+  flex-direction: row;
+  gap: 0.55rem;
+  max-width: 100%;
+  padding: var(--pill-bar-padding-h);
+  overflow-x: auto;
+}
+
+.vertical {
+  flex-direction: column;
+  gap: 1rem;
+  padding: var(--pill-bar-padding-v);
+}
+
+.vertical.squareStart {
+  border-radius: 0 0 var(--pill-bar-radius) var(--pill-bar-radius);
+}
+
+.horizontal.squareStart {
+  border-radius: 0 var(--pill-bar-radius) var(--pill-bar-radius) 0;
+}
+
+.gripDots {
+  width: 6px;
+  height: 18px;
+  flex-shrink: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.28) 1px, transparent 1.2px);
+  background-size: 3px 4px;
+}
+
+.gripDotsVertical {
+  width: 18px;
+  height: 6px;
+  background-size: 4px 3px;
+}
+
+.endLabel {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.52);
+  line-height: 1;
+  user-select: none;
+}
+
+.items {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.itemsVertical {
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.iconBtn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  width: var(--pill-bar-item-size);
+  height: var(--pill-bar-item-size);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.58);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.iconBtn:hover:not(.iconBtnActive) {
+  color: #ffffff;
+}
+
+.iconBtnActive {
+  background: var(--pill-bar-active-bg);
+  color: var(--pill-bar-active-color);
+  box-shadow: var(--pill-bar-active-shadow);
+}

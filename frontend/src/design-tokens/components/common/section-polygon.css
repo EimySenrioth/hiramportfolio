@@ -1,0 +1,11 @@
+:root {
+  /* Token exportable: Polígono inclinado separador de secciones (Trayectoria, Contacto, etc.) */
+  --section-poly-height: clamp(82px, 8.2vw, 118px);
+  --section-poly-fill: rgba(251, 253, 254, 0.94);
+  --section-poly-stroke: #081326;
+  --section-poly-accent-line: rgba(53, 199, 212, 0.45);
+  --section-poly-shadow: drop-shadow(0 8px 22px rgba(1, 1, 10, 0.35));
+  --section-poly-title-color: var(--color-text-ink);
+  --section-poly-slope-drop: var(--poly-slope-drop);
+  --section-poly-slope-angle: var(--poly-slope-angle);
+}

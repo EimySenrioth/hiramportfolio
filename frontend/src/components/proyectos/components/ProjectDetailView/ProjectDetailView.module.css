@@ -1,0 +1,77 @@
+@keyframes smoothEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.detailView {
+  display: grid;
+  grid-template-columns: minmax(115px, 148px) minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: stretch;
+  padding: 0.4rem 0.75rem 0.5rem;
+  color: #ffffff;
+  animation: smoothEnter var(--project-transition-duration) var(--project-transition-ease) both;
+}
+
+/* Clases compartidas para cuadros de vidrio negro con delineado doble blanco */
+.glassStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--project-box-gap);
+}
+
+.doubleGlassBox {
+  position: relative;
+  min-height: var(--project-box-height);
+  padding: 0.45rem var(--project-box-padding-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--surface-black-glass);
+  backdrop-filter: blur(8px);
+  border: var(--outline-double-white-outer);
+  border-radius: var(--outline-double-white-radius);
+  color: var(--project-box-color);
+  transition: background-color 0.18s ease;
+}
+
+.doubleGlassBox::before {
+  content: '';
+  position: absolute;
+  inset: var(--outline-double-white-gap);
+  border: var(--outline-double-white-inner);
+  border-radius: var(--outline-double-white-inner-radius);
+  pointer-events: none;
+}
+
+.boxLabel {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.boxValue {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detailView {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .detailView {
+    grid-template-columns: 1fr;
+  }
+}

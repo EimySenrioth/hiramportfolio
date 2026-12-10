@@ -1,0 +1,75 @@
+/**
+ * MOD-004: ContentManagement
+ * ESTRICTAMENTE DELIMITADO a bloques estáticos/editoriales de UI (Inicio y Acerca de mí).
+ * No gestiona ni duplica el CRUD de Project, Education, Experience ni CV en Prisma.
+ */
+export const contentBlocksMock = [
+  {
+    content_id: 'cnt-home-header',
+    module: 'INICIO',
+    section_key: 'MY_BIO_1',
+    title: 'Software Developer',
+    subtitle: 'EimySenrioth',
+    content: 'Arquitectura Backend & Interfaces Web Modernas · Disponible para proyectos.',
+    portrait_url: '/avatar.png',
+    secondary_photo_url: '/canalyt.jpg',
+    status: 'PUBLISHED',
+    updated_at: '2026-12-07T11:00:00Z',
+  },
+  {
+    content_id: 'cnt-home-field-name',
+    module: 'INICIO',
+    section_key: 'MY_BIO_ROW_1',
+    title: 'Nombre',
+    content: 'Itano',
+    status: 'PUBLISHED',
+    updated_at: '2026-12-07T11:00:00Z',
+  },
+  {
+    content_id: 'cnt-home-field-profile',
+    module: 'INICIO',
+    section_key: 'MY_BIO_ROW_2',
+    title: 'Perfil Profesional',
+    content: 'Full-Stack JS / Microservicios',
+    status: 'PUBLISHED',
+    updated_at: '2026-12-07T11:00:00Z',
+  },
+  {
+    content_id: 'cnt-home-field-age',
+    module: 'INICIO',
+    section_key: 'MY_BIO_ROW_3',
+    title: 'Edad',
+    content: '23 años',
+    status: 'PUBLISHED',
+    updated_at: '2026-12-07T11:00:00Z',
+  },
+  {
+    content_id: 'cnt-home-field-country',
+    module: 'INICIO',
+    section_key: 'MY_BIO_ROW_4',
+    title: 'País',
+    content: 'México',
+    status: 'PUBLISHED',
+    updated_at: '2026-12-07T11:00:00Z',
+  },
+  {
+    content_id: 'cnt-home-field-email',
+    module: 'INICIO',
+    section_key: 'MY_BIO_ROW_5',
+    title: 'Contacto · Email',
+    content: 'contacto@itano.dev',
+    href: 'mailto:contacto@itano.dev',
+    status: 'PUBLISHED',
+    updated_at: '2026-12-07T11:00:00Z',
+  },
+  {
+    content_id: 'cnt-home-field-phone',
+    module: 'INICIO',
+    section_key: 'MY_BIO_ROW_6',
+    title: 'Contacto · Teléfono',
+    content: '+52 55 0000 0000',
+    href: 'tel:+525500000000',
+    status: 'PUBLISHED',
+    updated_at: '2026-12-07T11:00:00Z',
+  },
+];

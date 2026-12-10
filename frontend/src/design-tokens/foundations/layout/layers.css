@@ -1,0 +1,17 @@
+:root {
+  /* Escala de capas (z-index): garantiza que la carta de imagen quede SIEMPRE arriba del header */
+  --z-canvas: 0;
+  --z-stage: 1;
+  --z-proyectos: 10;
+  --z-trajectory-polygon: 15;
+  --z-header: 20;
+  --z-inicio-panel: 25;
+  --z-portrait-card: 30;
+  --z-modal: 1000;
+
+  /* Coordenadas compartidas Header <-> Línea divisoria de Inicio */
+  --layout-max-width: 100%;
+  --layout-left-col: clamp(340px, 41vw, 620px);
+  --layout-header-height: 54px;
+  --layout-portrait-overlap: 40px;
+}

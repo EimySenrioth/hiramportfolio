@@ -1,0 +1,12 @@
+:root {
+  /* Token exportable: Columna de contenido sin caja envolvente (solo 2 líneas, estilo carta WuWa) */
+  --acerca-detail-title-color: #d8cfa8;
+  --acerca-detail-meta-color: rgba(236, 232, 220, 0.82);
+  --acerca-detail-pill-bg: rgba(255, 255, 255, 0.12);
+  --acerca-detail-pill-color: rgba(242, 240, 234, 0.88);
+  --acerca-detail-line-color: rgba(216, 207, 168, 0.36);
+  --acerca-detail-rail-color: rgba(216, 207, 168, 0.62);
+  --acerca-detail-text-color: #fbfdfe;
+  --acerca-detail-bar-bg: rgba(154, 146, 112, 0.48);
+  --acerca-detail-bar-hover: rgba(176, 166, 128, 0.62);
+}

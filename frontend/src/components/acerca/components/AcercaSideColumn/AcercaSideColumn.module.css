@@ -1,0 +1,49 @@
+.sideWrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+  min-height: 100%;
+}
+
+.tiltedStrip {
+  width: 54px;
+  min-height: 360px;
+  background: rgba(251, 253, 254, 0.94);
+  border: 1.5px solid #081326;
+  box-shadow: 0 10px 26px rgba(1, 1, 10, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: skewX(3.5deg);
+}
+
+.verticalTitle {
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-text-ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .sideWrap {
+    min-height: auto;
+    justify-content: flex-start;
+  }
+
+  .tiltedStrip {
+    width: auto;
+    min-height: auto;
+    padding: 0.45rem 1.25rem;
+    transform: skewX(-8deg);
+  }
+
+  .verticalTitle {
+    writing-mode: horizontal-tb;
+    transform: skewX(8deg);
+  }
+}
