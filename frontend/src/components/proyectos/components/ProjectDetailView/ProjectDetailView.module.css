@@ -52,16 +52,30 @@
 }
 
 .boxLabel {
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.85);
+  flex-shrink: 0;
 }
 
 .boxValue {
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: #ffffff;
   text-align: right;
+  line-height: 1.25;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.responsibilityTrigger {
+  width: 100%;
+  cursor: pointer;
+  font: inherit;
+}
+
+.responsibilityTrigger:hover {
+  background: var(--surface-black-glass-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,13 +3,21 @@ import { Code2 } from 'lucide-react';
 import { PillNavBar } from '@components/common/PillNavBar/PillNavBar.jsx';
 import styles from './MobileTechBar.module.css';
 
-export function MobileTechBar({ technologies = [] }) {
-  const [selectedId, setSelectedId] = useState(technologies[0]?.technology_id || null);
+export function MobileTechBar({ technologies = [], activeId: controlledId, onSelect }) {
+  const [internalId, setInternalId] = useState(technologies[0]?.technology_id || null);
 
   if (!technologies.length) return null;
 
+  const selectedId = controlledId ?? internalId;
   const activeTech =
     technologies.find((t) => t.technology_id === selectedId) || technologies[0];
+
+  const handleSelect = (id) => {
+    setInternalId(id);
+    if (onSelect) onSelect(id);
+  };
+
+  const isScrollable = technologies.length > 5;
 
   const barItems = technologies.map((tech) => ({
     id: tech.technology_id,
@@ -26,13 +34,17 @@ export function MobileTechBar({ technologies = [] }) {
 
   return (
     <div className={styles.wrapper} aria-label="Selector móvil de tecnologías">
-      <PillNavBar
-        items={barItems}
-        activeId={activeTech?.technology_id}
-        onSelect={setSelectedId}
-        orientation="horizontal"
-        ariaLabel="Tecnologías del proyecto"
-      />
+      <div
+        className={`${styles.scrollContainer} ${isScrollable ? styles.scrollContainerScrollable : ''}`}
+      >
+        <PillNavBar
+          items={barItems}
+          activeId={activeTech?.technology_id}
+          onSelect={handleSelect}
+          orientation="horizontal"
+          ariaLabel="Tecnologías del proyecto"
+        />
+      </div>
       {activeTech && <span className={styles.activeLabel}>{activeTech.name}</span>}
     </div>
   );

@@ -1,0 +1,51 @@
+@keyframes mobileOverlayFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mobileSheetSlide {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(6, 10, 22, 0.55);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem 0.65rem 1.5rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: mobileOverlayFade 0.2s ease both;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 460px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0.5rem 0.25rem 1rem;
+  animation: mobileSheetSlide 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .sheet {
+    animation: none;
+  }
+}

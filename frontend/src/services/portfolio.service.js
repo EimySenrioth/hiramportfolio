@@ -1,4 +1,10 @@
 import { ENDPOINTS } from './endpoints/endpoints.js';
+import {
+  PROJECT_SLUG_ICON_MAP,
+  PROJECT_SLUG_SHORT_TITLE_MAP,
+  TECH_SLUG_ICON_MAP,
+  UPCOMING_PROJECTS,
+} from '@components/proyectos/constants/projectDisplayConfig.js';
 import { aboutMock } from '@mocks/about.mock.js';
 import { contactMock } from '@mocks/contact.mock.js';
 import { projectsMock } from '@mocks/projects.mock.js';
@@ -177,15 +183,127 @@ export async function registerCvDownload(_cvId, source = 'inicio_bio1') {
   return res.json();
 }
 
-export async function getProjects() {
-  if (!USE_MOCKS) {
-    const res = await fetch(`${API_BASE}/projects`);
-    if (!res.ok) throw new Error('Error al consultar proyectos');
+const projectTechCache = new Map();
+const projectTechInFlight = new Map();
+
+function mapBackendProjectToView(project) {
+  const isPrivate = Boolean(project.isPrivate);
+  const repoUrl = isPrivate ? null : project.repositoryUrl || null;
+  const pdfMaster = project.pdfMaster || null;
+
+  const technologies = (project.technologies || []).map((t, index) => ({
+    technology_id: t.slug || t.id,
+    id: t.id,
+    name: t.name,
+    slug: t.slug,
+    icon_class:
+      project.slug === 'ollamachatbot' && t.slug === 'lenguaje-de-programacion'
+        ? 'devicon-javascript-plain colored'
+        : TECH_SLUG_ICON_MAP[t.slug] || null,
+    sortOrder: t.sortOrder ?? index,
+    isPrimary: t.isPrimary ?? index === 0,
+  }));
+
+  const importantFiles = (project.importantFiles || []).map((file) => ({
+    id: file.id,
+    name: file.name,
+    url: file.resolvedUrl || file.fileUrl || null,
+  }));
+
+  return {
+    project_id: project.id,
+    id: project.id,
+    slug: project.slug,
+    icon_key: PROJECT_SLUG_ICON_MAP[project.slug] || 'layers',
+    title: project.title,
+    short_title: PROJECT_SLUG_SHORT_TITLE_MAP[project.slug] || project.title,
+    display_date: project.date,
+    category: project.category,
+    architecture: project.architecture,
+    is_private: isPrivate,
+    repository_url: repoUrl,
+    pdf_master: pdfMaster,
+    technologies,
+    summary_bars: [{ label: 'Categoría', value: project.category }],
+    management_items: [
+      { label: 'Arquitectura', value: project.architecture },
+      {
+        label: 'PDF Master',
+        value: isPrivate
+          ? 'Privado'
+          : pdfMaster?.url
+            ? 'Ver PDF Master'
+            : 'No disponible',
+        href: !isPrivate && pdfMaster?.url ? pdfMaster.url : null,
+      },
+    ],
+    important_files: importantFiles,
+  };
+}
+
+export async function getProjects(signal) {
+  try {
+    const res = await fetch(ENDPOINTS.PORTFOLIO.PROJECTS, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal,
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status} al consultar proyectos`);
     const data = await res.json();
-    return data.map(normalizeProject);
+    return [...data.map(mapBackendProjectToView), ...UPCOMING_PROJECTS];
+  } catch (err) {
+    if (err.name === 'AbortError') throw err;
+    return [...projectsMock.map(normalizeProject), ...UPCOMING_PROJECTS];
+  }
+}
+
+export async function getProjectTechDetail(projectIdOrSlug, techSlug) {
+  const key = `${projectIdOrSlug}:${techSlug}`;
+
+  if (projectTechCache.has(key)) {
+    return projectTechCache.get(key);
+  }
+  if (projectTechInFlight.has(key)) {
+    return projectTechInFlight.get(key);
   }
 
-  return projectsMock.map(normalizeProject);
+  const promise = fetch(
+    ENDPOINTS.PORTFOLIO.PROJECT_TECH_DETAIL(projectIdOrSlug, techSlug),
+    {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    },
+  )
+    .then((res) => {
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} al consultar detalle de ${techSlug}`);
+      }
+      return res.json();
+    })
+    .then((data) => {
+      projectTechCache.set(key, data);
+      projectTechInFlight.delete(key);
+      return data;
+    })
+    .catch((err) => {
+      projectTechInFlight.delete(key);
+      throw err;
+    });
+
+  projectTechInFlight.set(key, promise);
+  return promise;
+}
+
+export function prefetchProjectTechnologies(project) {
+  if (!project?.technologies?.length) return;
+  const projectKey = project.id || project.slug || project.project_id;
+  const secondaryTechs = project.technologies.filter((t) => !t.isPrimary);
+
+  secondaryTechs.forEach((tech) => {
+    const slug = tech.slug || tech.technology_id;
+    if (!slug) return;
+    getProjectTechDetail(projectKey, slug).catch(() => {});
+  });
 }
 
 export async function getTechnologies() {

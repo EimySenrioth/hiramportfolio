@@ -3,6 +3,29 @@
   flex-direction: column;
   align-items: center;
   gap: 0.45rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.scrollContainer {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.scrollContainerScrollable {
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-inline: 0.25rem;
+}
+
+.scrollContainerScrollable::-webkit-scrollbar {
+  display: none;
 }
 
 .activeLabel {

@@ -1,9 +1,11 @@
 import {
   Activity,
   BookOpen,
+  Bot,
   Cloud,
   Cpu,
   Database,
+  Fingerprint,
   Globe,
   Layers,
   Lock,
@@ -30,6 +32,8 @@ export const PROJECT_ICON_MAP = {
   server: Server,
   book: BookOpen,
   globe: Globe,
+  fingerprint: Fingerprint,
+  bot: Bot,
 };
 
 export const DEFAULT_PROJECT_ICON = Layers;

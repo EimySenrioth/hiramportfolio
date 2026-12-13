@@ -10,7 +10,7 @@ const RARITY_CLASS = {
   emerald: styles.rarityEmerald,
 };
 
-export function DetailModal({ item, categoryLabel = 'Detalle', onClose }) {
+export function DetailModal({ item, categoryLabel = 'Detalle', simple = false, onClose }) {
   useEffect(() => {
     if (!item) return undefined;
 
@@ -63,25 +63,27 @@ export function DetailModal({ item, categoryLabel = 'Detalle', onClose }) {
           </button>
         </div>
 
-        {/* Header oscuro con gradiente por rareza */}
-        <header className={`${styles.header} ${rarityClass}`}>
-          <div className={styles.iconRing} aria-hidden="true">
-            <i className={`${item.icon_class} ${styles.iconGlyph}`} />
-          </div>
+        {/* Header oscuro con gradiente por rareza (oculto en modo simple) */}
+        {!simple && (
+          <header className={`${styles.header} ${rarityClass}`}>
+            <div className={styles.iconRing} aria-hidden="true">
+              <i className={`${item.icon_class} ${styles.iconGlyph}`} />
+            </div>
 
-          <div className={styles.headerMeta}>
-            <h2 id="detail-modal-title" className={styles.title}>
-              {item.title}
-            </h2>
-            {item.subtitle && <p className={styles.subtitle}>{item.subtitle}</p>}
-            {item.date && (
-              <span className={styles.datePill}>
-                <Clock size={12} aria-hidden="true" />
-                <span>{item.date}</span>
-              </span>
-            )}
-          </div>
-        </header>
+            <div className={styles.headerMeta}>
+              <h2 id="detail-modal-title" className={styles.title}>
+                {item.title}
+              </h2>
+              {item.subtitle && <p className={styles.subtitle}>{item.subtitle}</p>}
+              {item.date && (
+                <span className={styles.datePill}>
+                  <Clock size={12} aria-hidden="true" />
+                  <span>{item.date}</span>
+                </span>
+              )}
+            </div>
+          </header>
+        )}
 
         {/* Cuerpo claro */}
         <div className={styles.body}>

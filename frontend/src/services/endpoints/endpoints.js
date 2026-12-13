@@ -7,5 +7,12 @@ export const ENDPOINTS = {
     INICIO: `${PORTFOLIO_API_BASE}/portfolio/inicio`,
     CV_ACTIVE: `${PORTFOLIO_API_BASE}/portfolio/cv/active`,
     CV_DOWNLOAD: `${PORTFOLIO_API_BASE}/portfolio/cv/active/download`,
+    PROJECTS: `${PORTFOLIO_API_BASE}/portfolio/projects`,
+    PROJECT_BY_ID: (idOrSlug) =>
+      `${PORTFOLIO_API_BASE}/portfolio/projects/${encodeURIComponent(idOrSlug)}`,
+    PROJECT_TECH_DETAIL: (idOrSlug, techSlug) =>
+      `${PORTFOLIO_API_BASE}/portfolio/projects/${encodeURIComponent(idOrSlug)}/technologies/${encodeURIComponent(techSlug)}`,
+    PROJECT_PDF_MASTER: (idOrSlug) =>
+      `${PORTFOLIO_API_BASE}/portfolio/projects/${encodeURIComponent(idOrSlug)}/pdf-master`,
   },
 };

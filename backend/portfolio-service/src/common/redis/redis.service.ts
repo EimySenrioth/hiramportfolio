@@ -52,6 +52,29 @@ export class RedisService implements OnModuleDestroy {
     }
   }
 
+  async delByPattern(pattern: string): Promise<void> {
+    try {
+      let cursor = '0';
+      do {
+        const [nextCursor, keys] = await this.client.scan(
+          cursor,
+          'MATCH',
+          pattern,
+          'COUNT',
+          100,
+        );
+        cursor = nextCursor;
+        if (keys.length > 0) {
+          await this.client.del(...keys);
+        }
+      } while (cursor !== '0');
+    } catch (err) {
+      this.logger.warn(
+        `Redis DEL pattern failed for "${pattern}": ${(err as Error).message}`,
+      );
+    }
+  }
+
   async ping(): Promise<boolean> {
     try {
       const pong = await this.client.ping();

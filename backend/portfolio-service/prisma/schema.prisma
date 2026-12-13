@@ -67,3 +67,70 @@ model CvDownload {
 
   @@map("cv_downloads")
 }
+
+/// MOD-001: Proyectos del portafolio
+model Project {
+  id                String                 @id @default(uuid()) @map("project_id")
+  slug              String                 @unique
+  title             String
+  date              String
+  category          String
+  architecture      String
+  isPrivate         Boolean                @default(false) @map("is_private")
+  pdfMasterUrl      String?                @map("pdf_master_url")
+  pdfMasterFileName String?                @map("pdf_master_file_name")
+  pdfMasterFileKey  String?                @map("pdf_master_file_key")
+  pdfMasterFileSize Int?                   @map("pdf_master_file_size")
+  repositoryUrl     String?                @map("repository_url")
+  createdAt         DateTime               @default(now()) @map("created_at")
+  updatedAt         DateTime               @updatedAt @map("updated_at")
+
+  technologies      ProjectTechnology[]
+  importantFiles    ProjectImportantFile[]
+
+  @@index([category])
+  @@map("projects")
+}
+
+/// MOD-001: Catálogo normalizado de tecnologías
+model Technology {
+  id        String              @id @default(uuid()) @map("technology_id")
+  name      String              @unique
+  slug      String              @unique
+  createdAt DateTime            @default(now()) @map("created_at")
+
+  projects  ProjectTechnology[]
+
+  @@map("technologies")
+}
+
+/// MOD-001: Relación N:M proyecto-tecnología con detalle pesado por tecnología
+model ProjectTechnology {
+  projectId      String     @map("project_id")
+  technologyId   String     @map("technology_id")
+  sortOrder      Int        @default(0) @map("sort_order")
+  responsibility String     @db.Text
+  purpose        String     @db.Text
+  detailPayload  Json?      @map("detail_payload")
+
+  project        Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  technology     Technology @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, technologyId])
+  @@index([technologyId])
+  @@map("project_technologies")
+}
+
+/// MOD-001: Archivos importantes del repositorio de un proyecto
+model ProjectImportantFile {
+  id        String  @id @default(uuid()) @map("file_id")
+  projectId String  @map("project_id")
+  name      String
+  fileUrl   String? @map("file_url")
+  sortOrder Int     @default(0) @map("sort_order")
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("project_important_files")
+}

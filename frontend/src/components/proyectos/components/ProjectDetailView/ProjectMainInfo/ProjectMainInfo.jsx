@@ -1,10 +1,19 @@
+import { useState } from 'react';
 import { ArrowLeft, ExternalLink, Lock } from 'lucide-react';
+import { DetailModal } from '@components/common/DetailModal/DetailModal.jsx';
 import { DEFAULT_PROJECT_ICON, PROJECT_ICON_MAP } from '../../../constants/projectIcons.js';
 import sharedStyles from '../ProjectDetailView.module.css';
 import styles from './ProjectMainInfo.module.css';
 
-export function ProjectMainInfo({ project, onBack }) {
+export function ProjectMainInfo({ project, techDetail, loadingTech, onBack }) {
+  const [isResponsibilityOpen, setIsResponsibilityOpen] = useState(false);
   const IconComponent = PROJECT_ICON_MAP[project.icon_key] || DEFAULT_PROJECT_ICON;
+  const responsibilityText = loadingTech
+    ? 'Cargando responsabilidad...'
+    : techDetail?.responsibility || project.status || 'Sin información registrada.';
+  const purposeText = loadingTech
+    ? 'Cargando propósito...'
+    : techDetail?.purpose || project.description || 'Sin propósito registrado.';
 
   return (
     <div className={styles.centerColumn}>
@@ -26,11 +35,37 @@ export function ProjectMainInfo({ project, onBack }) {
             <span className={sharedStyles.boxValue}>{bar.value}</span>
           </div>
         ))}
+
+        {/* Botón Responsabilidad que abre el DetailModal en modo simple (solo título + texto) */}
+        <button
+          type="button"
+          onClick={() => setIsResponsibilityOpen(true)}
+          className={`${sharedStyles.doubleGlassBox} ${sharedStyles.responsibilityTrigger}`}
+        >
+          <span className={sharedStyles.boxLabel}>Responsabilidad</span>
+          <span className={sharedStyles.boxValue}>
+            {loadingTech ? 'Cargando...' : 'Ver detalle'}
+          </span>
+        </button>
       </div>
 
+      <DetailModal
+        item={
+          isResponsibilityOpen
+            ? {
+                title: 'Responsabilidad',
+                description: responsibilityText,
+              }
+            : null
+        }
+        categoryLabel="Responsabilidad"
+        simple
+        onClose={() => setIsResponsibilityOpen(false)}
+      />
+
       <div className={styles.descriptionBlock}>
-        <h3 className={styles.descriptionHeading}>Descripción</h3>
-        <p className={styles.descriptionText}>{project.description}</p>
+        <h3 className={styles.descriptionHeading}>Propósito en el proyecto</h3>
+        <p className={styles.descriptionText}>{purposeText}</p>
       </div>
 
       <div className={styles.actionsRow}>

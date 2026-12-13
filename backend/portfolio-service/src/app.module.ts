@@ -7,6 +7,7 @@ import { RedisModule } from './common/redis/redis.module';
 import { StorageModule } from './common/storage/storage.module';
 import { CvModule } from './modules/cv/cv.module';
 import { InicioModule } from './modules/inicio/inicio.module';
+import { ProjectsModule } from './modules/projects/projects.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { InicioModule } from './modules/inicio/inicio.module';
     HealthModule,
     InicioModule,
     CvModule,
+    ProjectsModule,
   ],
 })
 export class AppModule {}

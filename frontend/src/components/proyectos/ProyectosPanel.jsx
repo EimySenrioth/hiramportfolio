@@ -1,17 +1,37 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ProjectIconGrid } from './components/ProjectIconGrid/ProjectIconGrid.jsx';
 import { ProjectDetailView } from './components/ProjectDetailView/ProjectDetailView.jsx';
+import { MobileProjectOverlay } from './components/MobileProjectOverlay/MobileProjectOverlay.jsx';
 import { useProjectPagination } from './hooks/useProjectPagination.js';
 import styles from './ProyectosPanel.module.css';
 
+const MOBILE_OVERLAY_QUERY = '(max-width: 720px)';
+
 export function ProyectosPanel({ projects = [] }) {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia(MOBILE_OVERLAY_QUERY).matches
+      : false,
+  );
   const { visibleProjects, currentPage, totalPages, handlePrevPage, handleNextPage } =
     useProjectPagination(projects);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia(MOBILE_OVERLAY_QUERY);
+    const onChange = (event) => setIsMobile(event.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const showInlineDetail = Boolean(selectedProject && !isMobile);
+  const showMobileOverlay = Boolean(selectedProject && isMobile);
+
   return (
     <section id="proyectos" className={styles.panel} aria-labelledby="mis-proyectos-heading">
-      {selectedProject ? (
+      {showInlineDetail ? (
         <ProjectDetailView
           key={selectedProject.project_id}
           project={selectedProject}
@@ -42,6 +62,13 @@ export function ProyectosPanel({ projects = [] }) {
             onSelectProject={setSelectedProject}
           />
         </div>
+      )}
+
+      {showMobileOverlay && (
+        <MobileProjectOverlay
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
       )}
     </section>
   );

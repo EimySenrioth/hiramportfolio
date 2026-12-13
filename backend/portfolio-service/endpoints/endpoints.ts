@@ -19,6 +19,43 @@ export const PORTFOLIO_ENDPOINTS = {
       fullPath: `${PORTFOLIO_SERVICE_BASE_URL}/portfolio/inicio`,
     },
   },
+  projects: {
+    list: {
+      method: 'GET' as const,
+      path: '/portfolio/projects',
+      fullPath: `${PORTFOLIO_SERVICE_BASE_URL}/portfolio/projects`,
+    },
+    getById: {
+      method: 'GET' as const,
+      path: '/portfolio/projects/:id',
+      fullPath: `${PORTFOLIO_SERVICE_BASE_URL}/portfolio/projects/:id`,
+    },
+    getTechDetail: {
+      method: 'GET' as const,
+      path: '/portfolio/projects/:id/technologies/:slug',
+      fullPath: `${PORTFOLIO_SERVICE_BASE_URL}/portfolio/projects/:id/technologies/:slug`,
+    },
+    getPdfMaster: {
+      method: 'GET' as const,
+      path: '/portfolio/projects/:id/pdf-master',
+      fullPath: `${PORTFOLIO_SERVICE_BASE_URL}/portfolio/projects/:id/pdf-master`,
+    },
+    create: {
+      method: 'POST' as const,
+      path: '/portfolio/projects',
+      fullPath: `${PORTFOLIO_SERVICE_BASE_URL}/portfolio/projects`,
+    },
+    update: {
+      method: 'PUT' as const,
+      path: '/portfolio/projects/:id',
+      fullPath: `${PORTFOLIO_SERVICE_BASE_URL}/portfolio/projects/:id`,
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/portfolio/projects/:id',
+      fullPath: `${PORTFOLIO_SERVICE_BASE_URL}/portfolio/projects/:id`,
+    },
+  },
 } as const;
 
 export interface InicioProfileResponse {
