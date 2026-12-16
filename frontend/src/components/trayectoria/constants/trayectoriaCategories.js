@@ -16,14 +16,14 @@ export const TRAYECTORIA_CATEGORIES = [
   },
   {
     id: 'proyectos',
-    label: 'Proyectos',
-    ctaText: 'Ir al proyecto',
+    label: 'Experiencia',
+    ctaText: 'Ir a experiencia',
     icon: FolderKanban,
   },
   {
     id: 'trayectoria',
-    label: 'Trayectoria',
-    ctaText: 'Ir a trayectoria',
+    label: 'Educación',
+    ctaText: 'Ir a educación',
     icon: GraduationCap,
   },
   {

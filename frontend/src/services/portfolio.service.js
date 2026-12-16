@@ -25,7 +25,7 @@ function formatProjectDate(isoDate) {
 
 /**
  * Hidrata cada proyecto con sus objetos Technology completos y sanea `repository_url`
- * garantizando el cumplimiento estricto de RF-001 en repositorios privados.
+ * cumplimiento de RF-001 en repositorios privados.
  */
 function normalizeProject(project) {
   const isPrivate = Boolean(project.is_private) || !project.repository_url;

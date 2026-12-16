@@ -1,0 +1,45 @@
+.container {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  overflow: hidden;
+}
+
+.emblemWrap {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.dottedRing {
+  position: absolute;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  border: 2px dotted rgba(255, 255, 255, 0.16);
+}
+
+.bgIcon {
+  color: rgba(255, 255, 255, 0.14);
+  filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.35));
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(1, 1, 10, 0.9);
+}

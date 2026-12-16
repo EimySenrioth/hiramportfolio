@@ -60,6 +60,8 @@ Desktop.ini
 # Local scripts & uploads
 start.bat
 uploads/
+*.pdf
+.agents/
 
 # Images
 *.png

@@ -5,14 +5,13 @@ import * as path from 'path';
 const prisma = new PrismaClient();
 
 const inicioData = {
-  fullName: 'Full Name',
-  professionalProfile: 'Dev Full Stack',
-  age: 26,
-  country: 'México',
-  email: 'contact@example.com',
-  phone: '+52 000 000 0000',
-  cvSummary:
-    'Ciclo de vida del software y diseño de sistemas · Disponible para proyectos',
+  fullName: 'NA',
+  professionalProfile: 'NA',
+  age: null,
+  country: 'NA',
+  email: 'NA',
+  phone: 'NA',
+  cvSummary: 'NA',
 };
 
 const CV_FILE_NAME = 'CV_Sample.pdf';
@@ -55,7 +54,7 @@ startxref
 async function main() {
   await prisma.inicioProfile.upsert({
     where: { id: 1 },
-    update: inicioData,
+    update: {},
     create: {
       id: 1,
       ...inicioData,
