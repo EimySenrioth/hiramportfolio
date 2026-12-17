@@ -5,6 +5,8 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "target": "ES2022",
+    "skipLibCheck": true,
+    "types": [],
     "paths": {
       "@/*": ["./src/*"],
       "@tokens/*": ["./src/design-tokens/*"],
@@ -13,5 +15,11 @@
       "@services/*": ["./src/services/*"]
     }
   },
-  "include": ["src"]
+  "typeAcquisition": {
+    "enable": false,
+    "exclude": ["less", "scheduler", "stylus"]
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
 }
+
