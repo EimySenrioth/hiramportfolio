@@ -8,6 +8,7 @@ import { StorageModule } from './common/storage/storage.module';
 import { CvModule } from './modules/cv/cv.module';
 import { InicioModule } from './modules/inicio/inicio.module';
 import { ProjectsModule } from './modules/projects/projects.module';
+import { TrayectoriaModule } from './modules/trayectoria/trayectoria.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { ProjectsModule } from './modules/projects/projects.module';
     InicioModule,
     CvModule,
     ProjectsModule,
+    TrayectoriaModule,
   ],
 })
 export class AppModule {}

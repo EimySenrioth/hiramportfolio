@@ -1,0 +1,4 @@
+@baseUrl = http://localhost:3001/api/v1
+
+### Listar todos los casos de testing
+GET {{baseUrl}}/portfolio/testing

@@ -56,6 +56,28 @@ export const PORTFOLIO_ENDPOINTS = {
       fullPath: `${PORTFOLIO_SERVICE_BASE_URL}/portfolio/projects/:id`,
     },
   },
+  testing: {
+    list: {
+      method: 'GET' as const,
+      path: '/portfolio/testing',
+      fullPath: `${PORTFOLIO_SERVICE_BASE_URL}/portfolio/testing`,
+    },
+    create: {
+      method: 'POST' as const,
+      path: '/portfolio/testing',
+      fullPath: `${PORTFOLIO_SERVICE_BASE_URL}/portfolio/testing`,
+    },
+    update: {
+      method: 'PUT' as const,
+      path: '/portfolio/testing/:id',
+      fullPath: `${PORTFOLIO_SERVICE_BASE_URL}/portfolio/testing/:id`,
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/portfolio/testing/:id',
+      fullPath: `${PORTFOLIO_SERVICE_BASE_URL}/portfolio/testing/:id`,
+    },
+  },
 } as const;
 
 export interface InicioProfileResponse {
