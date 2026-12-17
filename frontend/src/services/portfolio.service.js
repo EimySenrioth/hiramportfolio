@@ -316,14 +316,50 @@ export async function getTechnologies() {
   return technologiesMock;
 }
 
-export async function getTrajectoryData() {
-  if (!USE_MOCKS) {
-    const res = await fetch(`${API_BASE}/trajectory`);
-    if (!res.ok) throw new Error('Error al consultar trayectoria');
-    return res.json();
+function mapTestingCaseToCard(item) {
+  const isPrivate = Boolean(item.isPrivate) || !item.actionUrl;
+  return {
+    id: item.id,
+    slug: item.slug,
+    date: item.date,
+    subtitle: item.testType,
+    title: item.title,
+    icon_key: item.iconKey,
+    rarity: item.rarity || 'cyan',
+    is_private: isPrivate,
+    action_url: isPrivate ? null : item.actionUrl,
+    description: item.description,
+    technologies: Array.isArray(item.technologies) ? item.technologies : [],
+    dropdown:
+      Array.isArray(item.strategies) && item.strategies.length > 0
+        ? {
+            label: 'Estrategia de pruebas',
+            items: item.strategies,
+          }
+        : null,
+  };
+}
+
+export async function getTrajectoryData(signal) {
+  let testingItems = [];
+  try {
+    const res = await fetch(ENDPOINTS.PORTFOLIO.TESTING, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal,
+    });
+    if (res.ok) {
+      const data = await res.json();
+      testingItems = data.map(mapTestingCaseToCard);
+    }
+  } catch (err) {
+    if (err.name === 'AbortError') throw err;
   }
 
-  return trajectoryMock;
+  return {
+    ...trajectoryMock,
+    testing: testingItems,
+  };
 }
 
 export async function getContactContent() {

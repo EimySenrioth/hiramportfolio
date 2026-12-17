@@ -14,5 +14,6 @@ export const ENDPOINTS = {
       `${PORTFOLIO_API_BASE}/portfolio/projects/${encodeURIComponent(idOrSlug)}/technologies/${encodeURIComponent(techSlug)}`,
     PROJECT_PDF_MASTER: (idOrSlug) =>
       `${PORTFOLIO_API_BASE}/portfolio/projects/${encodeURIComponent(idOrSlug)}/pdf-master`,
+    TESTING: `${PORTFOLIO_API_BASE}/portfolio/testing`,
   },
 };

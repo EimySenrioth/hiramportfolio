@@ -1,4 +1,5 @@
-import { Clock, ExternalLink } from 'lucide-react';
+import { Clock, ExternalLink, Lock } from 'lucide-react';
+import { TestingCardIcon } from '../TestingIcons/TestingCardIcon.jsx';
 import styles from './TrayectoriaCard.module.css';
 
 const RARITY_CLASS = {
@@ -10,7 +11,8 @@ const RARITY_CLASS = {
 
 export function TrayectoriaCard({ item, ctaText, onSelect }) {
   const rarityClass = RARITY_CLASS[item.rarity] || styles.rarityCyan;
-  const isExternal = item.action_url?.startsWith('http');
+  const isPrivate = Boolean(item.is_private) || !item.action_url;
+  const isExternal = !isPrivate && item.action_url?.startsWith('http');
 
   return (
     <article className={styles.card}>
@@ -26,7 +28,11 @@ export function TrayectoriaCard({ item, ctaText, onSelect }) {
         </div>
 
         <div className={styles.iconStage} aria-hidden="true">
-          <i className={`${item.icon_class} ${styles.iconGlyph}`} />
+          {item.icon_key ? (
+            <TestingCardIcon iconKey={item.icon_key} size={62} className={styles.customSvgIcon} />
+          ) : (
+            <i className={`${item.icon_class} ${styles.iconGlyph}`} />
+          )}
         </div>
 
         <div className={styles.metaBlock}>
@@ -35,15 +41,22 @@ export function TrayectoriaCard({ item, ctaText, onSelect }) {
         </div>
       </button>
 
-      <a
-        href={item.action_url || '#'}
-        target={isExternal ? '_blank' : undefined}
-        rel={isExternal ? 'noreferrer' : undefined}
-        className={styles.footerCta}
-      >
-        <span>{ctaText}</span>
-        {isExternal && <ExternalLink size={13} aria-hidden="true" />}
-      </a>
+      {isPrivate ? (
+        <span className={`${styles.footerCta} ${styles.footerCtaPrivate}`}>
+          <Lock size={13} aria-hidden="true" />
+          <span>Privado</span>
+        </span>
+      ) : (
+        <a
+          href={item.action_url}
+          target={isExternal ? '_blank' : undefined}
+          rel={isExternal ? 'noreferrer' : undefined}
+          className={styles.footerCta}
+        >
+          <span>{ctaText}</span>
+          {isExternal && <ExternalLink size={13} aria-hidden="true" />}
+        </a>
+      )}
     </article>
   );
 }

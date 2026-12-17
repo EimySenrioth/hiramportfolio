@@ -250,68 +250,7 @@ export const trajectoryMock = {
       },
     },
   ],
-  testing: [
-    {
-      id: 'tst-001',
-      date: 'Nov 2026',
-      subtitle: 'Unit & Integration',
-      title: 'Pruebas de Servicios NestJS',
-      icon_class: 'devicon-nestjs-original colored',
-      rarity: 'emerald',
-      action_url: '#proyectos',
-      description:
-        'Cobertura de pruebas unitarias y de integración para controladores, casos de uso y repositorios críticos en microservicios NestJS.',
-      technologies: ['NestJS', 'Jest', 'Supertest', 'Mocking'],
-      dropdown: {
-        label: 'Estrategia de pruebas',
-        items: [
-          'Aislamiento de dependencias con mocks tipados.',
-          'Verificación de códigos HTTP, DTOs y reglas de negocio.',
-          'Ejecución automática previa a cada integración.',
-        ],
-      },
-    },
-    {
-      id: 'tst-002',
-      date: 'Sep 2026',
-      subtitle: 'Calidad Frontend',
-      title: 'Linting, Contratos y Validación UI',
-      icon_class: 'devicon-react-original colored',
-      rarity: 'cyan',
-      action_url: '#proyectos',
-      description:
-        'Flujo de aseguramiento de calidad en React mediante ESLint estricto, contratos de datos mock y verificación visual responsiva.',
-      technologies: ['React', 'ESLint', 'Vite', 'A11y'],
-      dropdown: {
-        label: 'Controles aplicados',
-        items: [
-          'Cero advertencias de hooks, imports o variables sin usar.',
-          'Revisión de accesibilidad por teclado y contraste.',
-          'Validación en resoluciones de escritorio, tablet y móvil.',
-        ],
-      },
-    },
-    {
-      id: 'tst-003',
-      date: 'Jul 2026',
-      subtitle: 'Rendimiento · RNF-001',
-      title: 'Pruebas de Carga & Latencia API',
-      icon_class: 'devicon-redis-plain colored',
-      rarity: 'purple',
-      action_url: '#proyectos',
-      description:
-        'Evaluación de tiempos de respuesta bajo concurrencia y estrategia de caché con Redis para cumplir objetivos de latencia.',
-      technologies: ['Redis', 'Load Testing', 'HTTP', 'Caching'],
-      dropdown: {
-        label: 'Métricas verificadas',
-        items: [
-          'Medición de percentiles p95 y p99 en endpoints públicos.',
-          'Invalidación controlada de caché al actualizar registros.',
-          'Prevención de cuellos de botella en consultas frecuentes.',
-        ],
-      },
-    },
-  ],
+  testing: [],
   gestion: [
     {
       id: 'ges-001',
