@@ -63,6 +63,10 @@ uploads/
 *.pdf
 .agents/
 
+# Database migrations & SQL dumps
+**/prisma/migrations/
+*.sql
+
 # Images
 *.png
 *.jpg

@@ -134,3 +134,24 @@ model ProjectImportantFile {
   @@index([projectId])
   @@map("project_important_files")
 }
+
+/// MOD-004: Casos y suites de Testing mostrados en la sección Trayectoria -> Testing
+model TestingCase {
+  id           String   @id @default(uuid()) @map("testing_id")
+  slug         String   @unique
+  title        String
+  date         String
+  testType     String   @map("test_type")
+  description  String   @db.Text
+  technologies String[] @default([])
+  strategies   String[] @default([])
+  actionUrl    String?  @map("action_url")
+  isPrivate    Boolean  @default(false) @map("is_private")
+  iconKey      String   @map("icon_key")
+  rarity       String   @default("cyan")
+  sortOrder    Int      @default(0) @map("sort_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("testing_cases")
+}
