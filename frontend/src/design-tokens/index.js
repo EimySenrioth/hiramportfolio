@@ -2,6 +2,7 @@ export * from './foundations/colors/colors.js';
 export * from './foundations/typography/typography.js';
 export * from './foundations/surfaces/gradients.js';
 export * from './foundations/surfaces/outlines.js';
+export * from './foundations/surfaces/scrollbar.js';
 export * from './foundations/shapes/polygons.js';
 export * from './foundations/layout/layers.js';
 export * from './components/common/buttons.js';

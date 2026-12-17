@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronRight, Clock, ExternalLink, Layers, X } from 'lucide-react';
+import { TestingCardIcon } from '@components/trayectoria/components/TestingIcons/TestingCardIcon.jsx';
 import styles from './DetailModal.module.css';
 
 const RARITY_CLASS = {
@@ -67,7 +68,11 @@ export function DetailModal({ item, categoryLabel = 'Detalle', simple = false, o
         {!simple && (
           <header className={`${styles.header} ${rarityClass}`}>
             <div className={styles.iconRing} aria-hidden="true">
-              <i className={`${item.icon_class} ${styles.iconGlyph}`} />
+              {item.icon_key ? (
+                <TestingCardIcon iconKey={item.icon_key} size={42} />
+              ) : (
+                <i className={`${item.icon_class} ${styles.iconGlyph}`} />
+              )}
             </div>
 
             <div className={styles.headerMeta}>

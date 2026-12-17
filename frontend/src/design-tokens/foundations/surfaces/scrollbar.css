@@ -1,0 +1,18 @@
+:root {
+  /* Token exportable: Barra de desplazamiento (Scrollbar) */
+  --scrollbar-size: 6px;
+  --scrollbar-radius: 999px;
+  --scrollbar-track-bg: transparent;
+
+  /* Variante sobre superficies claras (ej. DetailModal body / dropdown) */
+  --scrollbar-thumb-on-light: rgba(24, 26, 31, 0.32);
+  --scrollbar-thumb-on-light-hover: rgba(24, 26, 31, 0.52);
+
+  /* Variante sobre superficies oscuras (ej. paneles glass) */
+  --scrollbar-thumb-on-dark: rgba(255, 255, 255, 0.28);
+  --scrollbar-thumb-on-dark-hover: rgba(255, 255, 255, 0.5);
+
+  /* Alturas máximas con scroll en tarjetas de detalle */
+  --detail-modal-description-max-height: 12.5rem;
+  --detail-modal-dropdown-max-height: 7.5rem;
+}

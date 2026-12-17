@@ -3,6 +3,7 @@
 @import './foundations/colors/colors.css';
 @import './foundations/surfaces/gradients.css';
 @import './foundations/surfaces/outlines.css';
+@import './foundations/surfaces/scrollbar.css';
 @import './foundations/shapes/polygons.css';
 @import './foundations/layout/layers.css';
 
