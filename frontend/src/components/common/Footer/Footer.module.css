@@ -117,7 +117,7 @@
 
 .bottomBar {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 0.45rem clamp(1rem, 2vw, 2rem);
+  padding: 0.55rem clamp(1rem, 2vw, 2rem) calc(1.25rem + env(safe-area-inset-bottom, 0px));
   text-align: center;
 }
 
