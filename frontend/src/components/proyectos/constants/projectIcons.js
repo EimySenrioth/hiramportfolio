@@ -16,6 +16,7 @@ import {
   Terminal,
   Workflow,
 } from 'lucide-react';
+import { CameraRingIcon } from '../components/ProjectIcons/CameraRingIcon.jsx';
 
 export const PROJECT_ICON_MAP = {
   shield: Shield,
@@ -34,6 +35,7 @@ export const PROJECT_ICON_MAP = {
   globe: Globe,
   fingerprint: Fingerprint,
   bot: Bot,
+  camera_ring: CameraRingIcon,
 };
 
 export const DEFAULT_PROJECT_ICON = Layers;

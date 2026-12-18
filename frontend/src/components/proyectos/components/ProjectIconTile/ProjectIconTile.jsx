@@ -2,7 +2,9 @@ import { DEFAULT_PROJECT_ICON, PROJECT_ICON_MAP } from '../../constants/projectI
 import styles from './ProjectIconTile.module.css';
 
 export function ProjectIconTile({ project, onSelect }) {
-  const IconComponent = PROJECT_ICON_MAP[project.icon_key] || DEFAULT_PROJECT_ICON;
+  const IconComponent = project.is_placeholder
+    ? PROJECT_ICON_MAP.camera_ring
+    : PROJECT_ICON_MAP[project.icon_key] || DEFAULT_PROJECT_ICON;
 
   if (project.is_placeholder) {
     return (
