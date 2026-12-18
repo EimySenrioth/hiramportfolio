@@ -15,4 +15,7 @@
   /* Alturas máximas con scroll en tarjetas de detalle */
   --detail-modal-description-max-height: 12.5rem;
   --detail-modal-dropdown-max-height: 7.5rem;
+
+  /* Altura fluida con scroll automático en Acerca de mí */
+  --acerca-detail-description-height: clamp(8.75rem, 22vh, 11rem);
 }

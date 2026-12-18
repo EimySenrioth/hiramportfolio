@@ -149,22 +149,30 @@
 @media (max-width: 560px) {
   .barInner {
     width: 100%;
-    gap: 0.35rem;
-    padding-inline: 0.4rem;
+    max-width: 100%;
+    gap: 0.25rem;
+    padding-inline: 0.85rem;
+    clip-path: polygon(0% 0%, 100% 0%, calc(100% - 12px) 100%, 12px 100%);
+  }
+
+  .keycapBtn {
+    display: none;
   }
 
   .tabBar {
     flex: 1;
+    min-width: 0;
   }
 
   .tabSlot {
     flex: 1;
+    min-width: 0;
   }
 
   .tabBtn {
     width: 100%;
     min-width: 0;
-    padding: 0.45rem 0.35rem;
-    font-size: 0.72rem;
+    padding: 0.4rem 0.25rem;
+    font-size: clamp(0.64rem, 2.7vw, 0.74rem);
   }
 }

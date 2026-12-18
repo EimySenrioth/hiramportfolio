@@ -26,7 +26,11 @@ export function AcercaDetailPanel({ item }) {
 
       <div className={styles.bodyWithRail}>
         <div className={styles.bodyContent}>
-          {item.description && <p className={styles.description}>{item.description}</p>}
+          {item.description && (
+            <p className={styles.description} data-acerca-scroll>
+              {item.description}
+            </p>
+          )}
 
           {Array.isArray(item.highlights) && item.highlights.length > 0 && (
             <ul className={styles.highlightList}>

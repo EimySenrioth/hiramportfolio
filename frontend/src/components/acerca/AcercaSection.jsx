@@ -1,16 +1,37 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MirrorBackground } from '@components/common/MirrorBackground/MirrorBackground.jsx';
 import { AcercaCardList } from './components/AcercaCardList/AcercaCardList.jsx';
 import { AcercaDetailPanel } from './components/AcercaDetailPanel/AcercaDetailPanel.jsx';
 import { AcercaDividerBanner } from './components/AcercaDividerBanner/AcercaDividerBanner.jsx';
 import { AcercaSideColumn } from './components/AcercaSideColumn/AcercaSideColumn.jsx';
 import { AcercaTabBar } from './components/AcercaTabBar/AcercaTabBar.jsx';
+import { MobileAcercaOverlay } from './components/MobileAcercaOverlay/MobileAcercaOverlay.jsx';
 import styles from './AcercaSection.module.css';
+
+const MOBILE_OVERLAY_QUERY = '(max-width: 860px)';
 
 export function AcercaSection({ aboutData = null }) {
   const tabs = aboutData?.tabs || [];
   const [selectedTabId, setSelectedTabId] = useState(null);
   const [selectedItemId, setSelectedItemId] = useState(null);
+  const [isMobileModalOpen, setIsMobileModalOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia(MOBILE_OVERLAY_QUERY).matches
+      : false,
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia(MOBILE_OVERLAY_QUERY);
+    const onChange = (event) => {
+      setIsMobile(event.matches);
+      if (!event.matches) setIsMobileModalOpen(false);
+    };
+    setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const activeTab =
     tabs.find((tab) => tab.id === selectedTabId) || tabs[0] || null;
@@ -22,6 +43,14 @@ export function AcercaSection({ aboutData = null }) {
   const handleSelectTab = (tabId) => {
     setSelectedTabId(tabId);
     setSelectedItemId(null);
+    setIsMobileModalOpen(false);
+  };
+
+  const handleSelectItem = (itemId) => {
+    setSelectedItemId(itemId);
+    if (isMobile) {
+      setIsMobileModalOpen(true);
+    }
   };
 
   return (
@@ -54,12 +83,19 @@ export function AcercaSection({ aboutData = null }) {
             sectionTag={activeTab?.sectionTag}
             items={activeItems}
             activeItemId={activeItem?.id}
-            onSelectItem={setSelectedItemId}
+            onSelectItem={handleSelectItem}
           />
 
-          <AcercaDetailPanel item={activeItem} />
+          {!isMobile && <AcercaDetailPanel item={activeItem} />}
         </div>
       </div>
+
+      {isMobile && isMobileModalOpen && (
+        <MobileAcercaOverlay
+          item={activeItem}
+          onClose={() => setIsMobileModalOpen(false)}
+        />
+      )}
     </section>
   );
 }

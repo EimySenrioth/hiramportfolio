@@ -14,4 +14,7 @@ export const scrollbarTokens = {
     descriptionMaxHeight: 'var(--detail-modal-description-max-height)',
     dropdownMaxHeight: 'var(--detail-modal-dropdown-max-height)',
   },
+  acerca: {
+    descriptionHeight: 'var(--acerca-detail-description-height)',
+  },
 };

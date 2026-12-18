@@ -1,0 +1,98 @@
+@keyframes acercaSheetFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 1000);
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 1rem 0.85rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  border: none;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background-color: rgba(4, 7, 16, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sheet {
+  width: 100%;
+  max-width: 460px;
+  max-height: 100%;
+  min-width: 0;
+  outline: none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0.25rem 0.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  overflow: hidden;
+  animation: acercaSheetFade 0.14s ease-out both;
+}
+
+.actionsRow {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.25rem;
+}
+
+/* Botón Regresar reutilizando el token de botones de Mis Proyectos */
+.backBtn {
+  position: relative;
+  width: var(--project-btn-min-width);
+  height: var(--project-btn-height);
+  padding: 0 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: var(--surface-black-glass);
+  backdrop-filter: blur(8px);
+  border: var(--outline-double-white-outer);
+  border-radius: var(--project-btn-radius);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.backBtn::before {
+  content: '';
+  position: absolute;
+  inset: var(--outline-double-white-gap);
+  border: var(--outline-double-white-inner);
+  border-radius: var(--project-btn-inner-radius);
+  pointer-events: none;
+}
+
+.backBtn:hover {
+  background: var(--surface-black-glass-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
+  }
+}

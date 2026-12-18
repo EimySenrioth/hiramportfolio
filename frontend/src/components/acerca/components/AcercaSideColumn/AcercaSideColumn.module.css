@@ -2,13 +2,12 @@
   position: relative;
   display: flex;
   justify-content: center;
-  align-self: stretch;
-  min-height: 100%;
+  align-self: center;
 }
 
 .tiltedStrip {
   width: 54px;
-  min-height: 360px;
+  padding: 2.55rem 0;
   background: rgba(251, 253, 254, 0.94);
   border: 1.5px solid #081326;
   box-shadow: 0 10px 26px rgba(1, 1, 10, 0.35);
@@ -31,8 +30,9 @@
 
 @media (max-width: 860px) {
   .sideWrap {
+    width: 100%;
     min-height: auto;
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   .tiltedStrip {

@@ -2,6 +2,8 @@
   position: relative;
   z-index: var(--z-stage);
   width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
 }
 
