@@ -1,4 +1,5 @@
 import { ExternalLink, Github, Linkedin, Mail, Pin, Sparkles } from 'lucide-react';
+import { SOCIAL_LINKS } from '../../constants/social.js';
 import styles from './ContactSocialCard.module.css';
 
 const CHANNEL_ICONS = {
@@ -61,12 +62,13 @@ export function ContactSocialCard({ contactData }) {
         <ul className={styles.channelList}>
           {channels.map((channel) => {
             const IconComp = CHANNEL_ICONS[channel.iconType] || Mail;
-            const isExternal = channel.url?.startsWith('http');
+            const resolvedUrl = SOCIAL_LINKS[channel.id] || channel.url;
+            const isExternal = resolvedUrl?.startsWith('http');
 
             return (
               <li key={channel.id}>
                 <a
-                  href={channel.url}
+                  href={resolvedUrl}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noreferrer' : undefined}
                   className={styles.actionBtn}

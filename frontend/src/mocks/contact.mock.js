@@ -1,3 +1,5 @@
+import { SOCIAL_LINKS } from '@components/contacto/constants/social.js';
+
 /**
  * MOD-005: Contacto (Canales directos + configuración del formulario)
  */
@@ -12,7 +14,7 @@ export const contactMock = {
     {
       id: 'github',
       label: 'Ver GitHub',
-      url: 'https://github.com/',
+      url: SOCIAL_LINKS.github,
       iconType: 'github',
       badgeBg: '#1b1f24',
       badgeColor: '#ffffff',
@@ -20,7 +22,7 @@ export const contactMock = {
     {
       id: 'linkedin',
       label: 'Conectar en LinkedIn',
-      url: 'https://www.linkedin.com/',
+      url: SOCIAL_LINKS.linkedin,
       iconType: 'linkedin',
       badgeBg: '#0a66c2',
       badgeColor: '#ffffff',
