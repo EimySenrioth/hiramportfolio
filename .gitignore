@@ -62,6 +62,7 @@ start.bat
 uploads/
 *.pdf
 .agents/
+testint/
 
 # Database migrations & SQL dumps
 **/prisma/migrations/

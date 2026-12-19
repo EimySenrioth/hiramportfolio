@@ -65,6 +65,45 @@ services:
     networks:
       - cvpage-net
 
+  email-service:
+    build:
+      context: ./backend/email-service
+      dockerfile: Dockerfile
+    container_name: cvpage-email-service
+    restart: unless-stopped
+    mem_limit: 256m
+    env_file:
+      - ./backend/email-service/.env
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - cvpage-net
+
+  api-gateway:
+    build:
+      context: ./backend/api-gateway
+      dockerfile: Dockerfile
+    container_name: cvpage-api-gateway
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: ${API_GATEWAY_PORT:-3000}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+    ports:
+      - "${API_GATEWAY_PORT:-3000}:3000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - cvpage-net
+
   frontend:
     image: node:20-alpine
     container_name: cvpage-frontend
@@ -78,9 +117,11 @@ services:
       - "${FRONTEND_PORT:-5173}:5173"
     environment:
       VITE_API_URL: ${VITE_API_URL:-http://localhost:3001/api/v1}
+      VITE_API_GATEWAY_URL: ${VITE_API_GATEWAY_URL:-http://localhost:3000/api/v1}
     command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
     depends_on:
       - portfolio-service
+      - api-gateway
     networks:
       - cvpage-net
 
