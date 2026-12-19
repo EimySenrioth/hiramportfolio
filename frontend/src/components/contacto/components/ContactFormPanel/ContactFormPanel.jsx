@@ -1,11 +1,14 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { CheckCircle2, ChevronDown, Send } from 'lucide-react';
 import { submitContactMessage } from '@services/portfolio.service.js';
+import { CONTACT_SUBJECTS } from '../../constants/subjects.js';
 import styles from './ContactFormPanel.module.css';
 
-export function ContactFormPanel({ subjects = [] }) {
-  const defaultSubject = subjects[0] || 'Consulta general';
+export function ContactFormPanel({ subjects = CONTACT_SUBJECTS }) {
+  const allowedSubjects = subjects.length > 0 ? subjects : CONTACT_SUBJECTS;
+  const defaultSubject = allowedSubjects[0];
 
+  const emailInputRef = useRef(null);
   const [formState, setFormState] = useState({
     name: '',
     email: '',
@@ -27,9 +30,47 @@ export function ContactFormPanel({ subjects = [] }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
+    const INVISIBLES = /[\u200B-\u200D\u2060\uFEFF\u202A-\u202E\u2066-\u2069]/g;
+    const limpio = (s) => s.normalize('NFKC').replace(INVISIBLES, '').trim();
+
+    const trimmedName = limpio(formState.name);
+    const trimmedEmail = formState.email.trim();
+    const trimmedSubject = limpio(formState.subject);
+    const trimmedMessage = limpio(formState.message);
+
+    if (!trimmedName || !trimmedEmail || !trimmedSubject || !trimmedMessage) {
       setStatus('error');
-      setFeedback('Completa tu nombre, correo y mensaje antes de enviar.');
+      setFeedback('Completa tu nombre, correo, asunto y mensaje antes de enviar.');
+      return;
+    }
+
+    if (!allowedSubjects.includes(trimmedSubject)) {
+      setStatus('error');
+      setFeedback('Selecciona un asunto válido.');
+      return;
+    }
+
+    if (emailInputRef.current && !emailInputRef.current.checkValidity()) {
+      setStatus('error');
+      setFeedback('Introduce un correo electrónico válido.');
+      return;
+    }
+
+    if (trimmedName.length > 100) {
+      setStatus('error');
+      setFeedback('El nombre no puede superar los 100 caracteres.');
+      return;
+    }
+
+    if (trimmedEmail.length > 254) {
+      setStatus('error');
+      setFeedback('El correo electrónico no puede superar los 254 caracteres.');
+      return;
+    }
+
+    if (trimmedMessage.length > 3000) {
+      setStatus('error');
+      setFeedback('El mensaje no puede superar los 3000 caracteres.');
       return;
     }
 
@@ -38,10 +79,10 @@ export function ContactFormPanel({ subjects = [] }) {
 
     try {
       await submitContactMessage({
-        name: formState.name.trim(),
-        email: formState.email.trim(),
-        subject: formState.subject || defaultSubject,
-        message: formState.message.trim(),
+        name: trimmedName,
+        email: trimmedEmail,
+        subject: trimmedSubject,
+        message: trimmedMessage,
       });
       setStatus('success');
       setFeedback('Mensaje enviado correctamente. Te responderé pronto.');
@@ -79,6 +120,7 @@ export function ContactFormPanel({ subjects = [] }) {
               placeholder="Tu nombre completo"
               className={styles.fieldInput}
               autoComplete="name"
+              maxLength={100}
               required
             />
           </label>
@@ -87,6 +129,7 @@ export function ContactFormPanel({ subjects = [] }) {
           <label className={styles.fieldBar}>
             <span className={styles.fieldLabel}>Correo</span>
             <input
+              ref={emailInputRef}
               type="email"
               name="email"
               value={formState.email}
@@ -94,6 +137,7 @@ export function ContactFormPanel({ subjects = [] }) {
               placeholder="tu@correo.com"
               className={styles.fieldInput}
               autoComplete="email"
+              maxLength={254}
               required
             />
           </label>
@@ -107,8 +151,9 @@ export function ContactFormPanel({ subjects = [] }) {
                 value={formState.subject}
                 onChange={handleChange}
                 className={styles.fieldSelect}
+                required
               >
-                {(subjects.length > 0 ? subjects : [defaultSubject]).map((option) => (
+                {allowedSubjects.map((option) => (
                   <option key={option} value={option} className={styles.selectOption}>
                     {option}
                   </option>
@@ -127,6 +172,7 @@ export function ContactFormPanel({ subjects = [] }) {
               onChange={handleChange}
               placeholder="Cuéntame sobre tu proyecto, vacante o idea..."
               rows={4}
+              maxLength={3000}
               className={styles.fieldTextarea}
               required
             />

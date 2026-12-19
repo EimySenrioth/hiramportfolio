@@ -1,4 +1,5 @@
 import { SOCIAL_LINKS } from '@components/contacto/constants/social.js';
+import { CONTACT_SUBJECTS } from '@components/contacto/constants/subjects.js';
 
 /**
  * MOD-005: Contacto (Canales directos + configuración del formulario)
@@ -36,10 +37,5 @@ export const contactMock = {
       badgeColor: '#ffffff',
     },
   ],
-  subjects: [
-    'Proyecto freelance',
-    'Oportunidad laboral',
-    'Colaboración técnica',
-    'Consulta general',
-  ],
+  subjects: CONTACT_SUBJECTS,
 };

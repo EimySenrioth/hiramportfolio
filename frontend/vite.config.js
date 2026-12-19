@@ -12,7 +12,7 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
       '@tokens': path.resolve(__dirname, './src/design-tokens'),
       '@components': path.resolve(__dirname, './src/components'),
-      '@mocks': path.resolve(__dirname, './src/mocks'),
+      '@content': path.resolve(__dirname, './src/content'),
       '@services': path.resolve(__dirname, './src/services'),
     },
   },

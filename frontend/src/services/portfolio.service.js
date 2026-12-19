@@ -5,11 +5,13 @@ import {
   TECH_SLUG_ICON_MAP,
   UPCOMING_PROJECTS,
 } from '@components/proyectos/constants/projectDisplayConfig.js';
-import { aboutMock } from '@mocks/about.mock.js';
-import { contactMock } from '@mocks/contact.mock.js';
-import { projectsMock } from '@mocks/projects.mock.js';
-import { technologiesMock } from '@mocks/technologies.mock.js';
-import { trajectoryMock } from '@mocks/trajectory.mock.js';
+import {
+  aboutContent as aboutMock,
+  contactContent as contactMock,
+  projectsFallback as projectsMock,
+  technologiesFallback as technologiesMock,
+  trajectoryContent as trajectoryMock,
+} from '@content/index.js';
 
 const USE_MOCKS = import.meta.env.VITE_USE_MOCKS !== 'false';
 const API_BASE = import.meta.env.VITE_API_GATEWAY_URL || '/api/v1';
@@ -373,22 +375,15 @@ export async function getContactContent() {
 }
 
 export async function submitContactMessage(payload) {
-  if (!USE_MOCKS) {
-    const res = await fetch(`${API_BASE}/contact/messages`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) throw new Error('Error al enviar el mensaje de contacto');
-    return res.json();
+  const res = await fetch(ENDPOINTS.CONTACT.MESSAGES, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} al enviar el mensaje de contacto`);
   }
-
-  return {
-    message_id: `msg-${Date.now()}`,
-    status: 'QUEUED',
-    received_at: new Date().toISOString(),
-    ...payload,
-  };
+  return res.json();
 }
 
 export async function getAboutContent() {
