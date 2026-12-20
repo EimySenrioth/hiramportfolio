@@ -2,6 +2,7 @@ import {
   IsEmail,
   IsIn,
   IsNotEmpty,
+  IsOptional,
   IsString,
   Matches,
   MaxLength,
@@ -87,4 +88,8 @@ export class SendContactEmailDto {
     message: 'No se permiten más de 5 enlaces en el mensaje.',
   })
   message: string;
+
+  @IsOptional()
+  @IsString()
+  hp_contact?: string;
 }
