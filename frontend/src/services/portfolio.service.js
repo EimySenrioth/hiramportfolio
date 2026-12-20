@@ -381,7 +381,21 @@ export async function submitContactMessage(payload) {
     body: JSON.stringify(payload),
   });
   if (!res.ok) {
-    throw new Error(`HTTP ${res.status} al enviar el mensaje de contacto`);
+    let serverMessage = '';
+    try {
+      const body = await res.json();
+      if (Array.isArray(body?.message)) {
+        serverMessage = body.message[0] || '';
+      } else if (typeof body?.message === 'string') {
+        serverMessage = body.message;
+      }
+    } catch {
+      // Respuesta sin cuerpo JSON
+    }
+    const err = new Error(`HTTP ${res.status} al enviar el mensaje de contacto`);
+    err.status = res.status;
+    err.serverMessage = serverMessage;
+    throw err;
   }
   return res.json();
 }

@@ -14,6 +14,7 @@ export function ContactFormPanel({ subjects = CONTACT_SUBJECTS }) {
     email: '',
     subject: defaultSubject,
     message: '',
+    hp_contact: '',
   });
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
   const [feedback, setFeedback] = useState('');
@@ -83,6 +84,7 @@ export function ContactFormPanel({ subjects = CONTACT_SUBJECTS }) {
         email: trimmedEmail,
         subject: trimmedSubject,
         message: trimmedMessage,
+        hp_contact: formState.hp_contact,
       });
       setStatus('success');
       setFeedback('Mensaje enviado correctamente. Te responderé pronto.');
@@ -91,10 +93,34 @@ export function ContactFormPanel({ subjects = CONTACT_SUBJECTS }) {
         email: '',
         subject: defaultSubject,
         message: '',
+        hp_contact: '',
       });
-    } catch {
+    } catch (error) {
       setStatus('error');
-      setFeedback('No se pudo enviar el mensaje. Inténtalo de nuevo.');
+      const status = error?.status;
+      if (status === 400) {
+        setFeedback(
+          error?.serverMessage || 'Revisa los datos ingresados antes de enviar.',
+        );
+      } else if (status === 409) {
+        setFeedback(
+          'Ya recibimos este mensaje recientemente. Si necesitas agregar algo, intenta en unos minutos.',
+        );
+      } else if (status === 413) {
+        setFeedback(
+          'El mensaje es demasiado grande. Intenta acortarlo un poco.',
+        );
+      } else if (status === 429) {
+        setFeedback(
+          'Alcanzaste el límite de envíos de hoy. Escríbeme por LinkedIn o a mi correo directo.',
+        );
+      } else if (status === 503) {
+        setFeedback(
+          'El formulario no está disponible por hoy. Escríbeme por LinkedIn o a mi correo directo.',
+        );
+      } else {
+        setFeedback('No se pudo enviar el mensaje. Inténtalo de nuevo.');
+      }
     }
   };
 
@@ -109,6 +135,25 @@ export function ContactFormPanel({ subjects = CONTACT_SUBJECTS }) {
         </div>
 
         <div className={styles.fieldsStack}>
+          {/* Campo honeypot oculto para bots */}
+          <input
+            type="text"
+            name="hp_contact"
+            value={formState.hp_contact}
+            onChange={handleChange}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              left: '-9999px',
+              width: '1px',
+              height: '1px',
+              opacity: 0,
+              pointerEvents: 'none',
+            }}
+          />
+
           {/* Campo 1: Nombre */}
           <label className={styles.fieldBar}>
             <span className={styles.fieldLabel}>Nombre</span>
