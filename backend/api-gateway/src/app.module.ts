@@ -1,9 +1,13 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { APP_GUARD } from '@nestjs/core';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { HealthModule } from './common/health/health.module';
 import { ContactModule } from './modules/contact/contact.module';
+
+const isDev = process.env.NODE_ENV === 'development';
+const LIMITS = isDev
+  ? { perMin: 10, perDay: 100 }
+  : { perMin: 3, perDay: 5 };
 
 @Module({
   imports: [
@@ -11,19 +15,11 @@ import { ContactModule } from './modules/contact/contact.module';
       isGlobal: true,
     }),
     ThrottlerModule.forRoot([
-      {
-        ttl: 60000,
-        limit: 30,
-      },
+      { name: 'default', ttl: 60_000, limit: LIMITS.perMin },
+      { name: 'daily', ttl: 86_400_000, limit: LIMITS.perDay },
     ]),
     HealthModule,
     ContactModule,
-  ],
-  providers: [
-    {
-      provide: APP_GUARD,
-      useClass: ThrottlerGuard,
-    },
   ],
 })
 export class AppModule {}
