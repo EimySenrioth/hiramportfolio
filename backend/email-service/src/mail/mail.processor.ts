@@ -5,7 +5,7 @@ import {
   OnModuleInit,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { Job, Worker } from 'bullmq';
+import { Job, UnrecoverableError, Worker } from 'bullmq';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { SendContactEmailDto } from './dto/send-contact-email.dto';
@@ -58,15 +58,19 @@ export class ContactMailProcessor implements OnModuleInit, OnModuleDestroy {
     const errors = await validate(dto, {
       whitelist: true,
       forbidNonWhitelisted: true,
+      stopAtFirstError: true,
     });
 
     if (errors.length > 0) {
+      const invalidFields = errors.map((e) => e.property);
       this.logger.warn(
         `Job ${job.id} descartado por validación inválida: ${JSON.stringify(
-          errors.map((e) => e.property),
+          invalidFields,
         )}`,
       );
-      return;
+      throw new UnrecoverableError(
+        `Validación inválida en campos: ${invalidFields.join(', ')}`,
+      );
     }
 
     await this.mailService.sendContactEmail(dto);
