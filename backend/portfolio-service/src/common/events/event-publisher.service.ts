@@ -1,6 +1,7 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Queue } from 'bullmq';
+import { buildBullMqConnection } from '../redis/redis-connection.util';
 
 export const PORTFOLIO_EVENTS_QUEUE = 'portfolio-events';
 
@@ -10,11 +11,8 @@ export class EventPublisherService implements OnModuleDestroy {
   private readonly queue: Queue;
 
   constructor(private readonly configService: ConfigService) {
-    const host = this.configService.get<string>('REDIS_HOST', 'localhost');
-    const port = this.configService.get<number>('REDIS_PORT', 6379);
-
     this.queue = new Queue(PORTFOLIO_EVENTS_QUEUE, {
-      connection: { host, port },
+      connection: buildBullMqConnection(this.configService),
     });
   }
 

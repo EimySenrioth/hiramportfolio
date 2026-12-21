@@ -1,6 +1,7 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Redis from 'ioredis';
+import { createRedisClient } from './redis-connection.util';
 
 @Injectable()
 export class RedisService implements OnModuleDestroy {
@@ -9,13 +10,11 @@ export class RedisService implements OnModuleDestroy {
   private readonly defaultTtl: number;
 
   constructor(private readonly configService: ConfigService) {
-    const host = this.configService.get<string>('REDIS_HOST', 'localhost');
-    const port = this.configService.get<number>('REDIS_PORT', 6379);
-    this.defaultTtl = this.configService.get<number>('REDIS_CACHE_TTL', 300);
+    this.defaultTtl = Number(
+      this.configService.get<string>('REDIS_CACHE_TTL', '300'),
+    );
 
-    this.client = new Redis({
-      host,
-      port,
+    this.client = createRedisClient(this.configService, {
       maxRetriesPerRequest: 2,
       lazyConnect: true,
     });

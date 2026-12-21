@@ -9,18 +9,18 @@ import { ConfigService } from '@nestjs/config';
 import { SkipThrottle } from '@nestjs/throttler';
 import { Response } from 'express';
 import Redis from 'ioredis';
+import { createRedisClient } from '../redis/redis-connection.util';
 
 @Controller('health')
 export class HealthController implements OnModuleDestroy {
   private readonly redis: Redis;
 
   constructor(private readonly configService: ConfigService) {
-    this.redis = new Redis({
-      host: this.configService.get<string>('REDIS_HOST', 'localhost'),
-      port: this.configService.get<number>('REDIS_PORT', 6379),
+    this.redis = createRedisClient(this.configService, {
       maxRetriesPerRequest: 1,
       lazyConnect: true,
     });
+    this.redis.on('error', () => undefined);
   }
 
   @Get()

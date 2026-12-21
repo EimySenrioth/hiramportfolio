@@ -9,6 +9,10 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { Queue } from 'bullmq';
 import Redis from 'ioredis';
+import {
+  buildBullMqConnection,
+  createRedisClient,
+} from '../../common/redis/redis-connection.util';
 import { SendContactEmailDto } from './dto/send-contact-email.dto';
 
 export const CONTACT_EMAIL_QUEUE = 'contact-email-queue';
@@ -23,9 +27,6 @@ export class ContactService implements OnModuleDestroy {
   private readonly globalMaxPerDay: number;
 
   constructor(private readonly configService: ConfigService) {
-    const host = this.configService.get<string>('REDIS_HOST', 'localhost');
-    const port = this.configService.get<number>('REDIS_PORT', 6379);
-
     const parsedMax = Number(
       this.configService.get<string>('CONTACT_GLOBAL_MAX_PER_DAY', '20'),
     );
@@ -33,12 +34,10 @@ export class ContactService implements OnModuleDestroy {
       Number.isFinite(parsedMax) && parsedMax > 0 ? Math.floor(parsedMax) : 20;
 
     this.queue = new Queue(CONTACT_EMAIL_QUEUE, {
-      connection: { host, port },
+      connection: buildBullMqConnection(this.configService),
     });
 
-    this.redis = new Redis({
-      host,
-      port,
+    this.redis = createRedisClient(this.configService, {
       lazyConnect: true,
       maxRetriesPerRequest: 1,
       enableOfflineQueue: false,

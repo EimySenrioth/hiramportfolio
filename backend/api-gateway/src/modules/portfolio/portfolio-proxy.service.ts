@@ -9,6 +9,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { Request, Response } from 'express';
 import Redis from 'ioredis';
+import { createRedisClient } from '../../common/redis/redis-connection.util';
 
 const MONTHLY_TTL_SECONDS = 35 * 24 * 60 * 60;
 
@@ -41,15 +42,11 @@ export class PortfolioProxyService implements OnModuleDestroy {
         ? configuredLimit
         : 200;
 
-    const redisUrl = this.configService.get<string>('REDIS_URL');
-    this.redis = redisUrl
-      ? new Redis(redisUrl, { family: 0, maxRetriesPerRequest: 2 })
-      : new Redis({
-          host: this.configService.get<string>('REDIS_HOST', 'localhost'),
-          port: Number(this.configService.get<string>('REDIS_PORT', '6379')),
-          family: 0,
-          maxRetriesPerRequest: 2,
-        });
+    this.redis = createRedisClient(this.configService, {
+      maxRetriesPerRequest: 2,
+      lazyConnect: true,
+    });
+    this.redis.on('error', () => undefined);
   }
 
   async onModuleDestroy(): Promise<void> {
