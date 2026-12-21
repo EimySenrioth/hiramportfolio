@@ -19,7 +19,7 @@ import {
   NoShortenedUrls,
   SanitizeEmail,
   SanitizeText,
-} from '../../../common/sanitize-text';
+} from '../../../common/utils/sanitize-text.util';
 
 export const CONTACT_SUBJECTS = [
   'Proyecto freelance',

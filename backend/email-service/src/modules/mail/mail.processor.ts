@@ -8,6 +8,7 @@ import { ConfigService } from '@nestjs/config';
 import { Job, UnrecoverableError, Worker } from 'bullmq';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
+import { buildBullMqConnection } from '../../common/redis/redis-connection.util';
 import { SendContactEmailDto } from './dto/send-contact-email.dto';
 import { MailService } from './mail.service';
 
@@ -24,14 +25,13 @@ export class ContactMailProcessor implements OnModuleInit, OnModuleDestroy {
   ) {}
 
   onModuleInit(): void {
-    const host = this.configService.get<string>('REDIS_HOST', 'localhost');
-    const port = this.configService.get<number>('REDIS_PORT', 6379);
+    const connection = buildBullMqConnection(this.configService);
 
     this.worker = new Worker(
       CONTACT_EMAIL_QUEUE,
       async (job: Job) => this.handleJob(job),
       {
-        connection: { host, port },
+        connection,
         concurrency: 5,
       },
     );
@@ -48,7 +48,7 @@ export class ContactMailProcessor implements OnModuleInit, OnModuleDestroy {
     });
 
     this.logger.log(
-      `Worker de BullMQ escuchando cola "${CONTACT_EMAIL_QUEUE}" en ${host}:${port}`,
+      `Worker de BullMQ escuchando cola "${CONTACT_EMAIL_QUEUE}"`,
     );
   }
 
