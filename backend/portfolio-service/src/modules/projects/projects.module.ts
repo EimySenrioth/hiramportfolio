@@ -3,6 +3,7 @@ import { CqrsModule } from '@nestjs/cqrs';
 import { CreateProjectHandler } from './commands/create-project.handler';
 import { DeleteProjectHandler } from './commands/delete-project.handler';
 import { UpdateProjectHandler } from './commands/update-project.handler';
+import { UploadProjectPdfHandler } from './commands/upload-project-pdf.handler';
 import { ProjectsChangedHandler } from './events/projects-changed.handler';
 import { ProjectsController } from './projects.controller';
 import { GetProjectByIdHandler } from './queries/get-project-by-id.handler';
@@ -14,6 +15,7 @@ const CommandHandlers = [
   CreateProjectHandler,
   UpdateProjectHandler,
   DeleteProjectHandler,
+  UploadProjectPdfHandler,
 ];
 
 const QueryHandlers = [

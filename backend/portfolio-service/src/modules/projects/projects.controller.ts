@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -10,12 +11,17 @@ import {
   Put,
   Query,
   Res,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { Response } from 'express';
+import { UploadedPdfResult } from '../../common/storage/r2-storage.service';
 import { CreateProjectCommand } from './commands/create-project.command';
 import { DeleteProjectCommand } from './commands/delete-project.command';
 import { UpdateProjectCommand } from './commands/update-project.command';
+import { UploadProjectPdfCommand } from './commands/upload-project-pdf.command';
 import { CreateProjectDto } from './dto/create-project.dto';
 import { QueryProjectsDto } from './dto/query-projects.dto';
 import { UpdateProjectDto } from './dto/update-project.dto';
@@ -83,6 +89,25 @@ export class ProjectsController {
       );
       res.sendFile(result.filePath);
     }
+  }
+
+  @Post(':id/upload-pdf')
+  @HttpCode(HttpStatus.OK)
+  @UseInterceptors(FileInterceptor('file'))
+  async uploadProjectPdf(
+    @Param('id') idOrSlug: string,
+    @UploadedFile() file?: Express.Multer.File,
+  ): Promise<UploadedPdfResult> {
+    if (!file) {
+      throw new BadRequestException(
+        'Debes adjuntar un archivo PDF en el campo "file".',
+      );
+    }
+    if (file.mimetype !== 'application/pdf') {
+      throw new BadRequestException('Solo se permiten archivos PDF.');
+    }
+
+    return this.commandBus.execute(new UploadProjectPdfCommand(idOrSlug, file));
   }
 
   @Post()

@@ -11,6 +11,9 @@ export class R2StorageProvider implements StorageProvider {
 
   constructor(private readonly configService: ConfigService) {
     const accountId = this.configService.get<string>('R2_ACCOUNT_ID', '');
+    const endpoint =
+      this.configService.get<string>('R2_ENDPOINT') ||
+      (accountId ? `https://${accountId}.r2.cloudflarestorage.com` : '');
     const accessKeyId = this.configService.get<string>('R2_ACCESS_KEY_ID', '');
     const secretAccessKey = this.configService.get<string>(
       'R2_SECRET_ACCESS_KEY',
@@ -20,7 +23,7 @@ export class R2StorageProvider implements StorageProvider {
 
     this.client = new S3Client({
       region: 'auto',
-      endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
+      endpoint: endpoint || undefined,
       credentials: {
         accessKeyId,
         secretAccessKey,

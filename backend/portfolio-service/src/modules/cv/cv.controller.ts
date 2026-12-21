@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -8,13 +9,18 @@ import {
   Param,
   Post,
   Res,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { Response } from 'express';
 import * as fs from 'fs';
 import * as path from 'path';
+import { UploadedPdfResult } from '../../common/storage/r2-storage.service';
 import { RegisterDownloadCommand } from './commands/register-download.command';
 import { CvDownloadResponse } from './commands/register-download.handler';
+import { UploadCvPdfCommand } from './commands/upload-cv-pdf.command';
 import { RegisterDownloadDto } from './dto/register-download.dto';
 import { ActiveCvView } from './queries/get-active-cv.handler';
 import { GetActiveCvQuery } from './queries/get-active-cv.query';
@@ -25,6 +31,24 @@ export class CvController {
     private readonly queryBus: QueryBus,
     private readonly commandBus: CommandBus,
   ) {}
+
+  @Post('upload-pdf')
+  @HttpCode(HttpStatus.OK)
+  @UseInterceptors(FileInterceptor('file'))
+  async uploadCvPdf(
+    @UploadedFile() file?: Express.Multer.File,
+  ): Promise<UploadedPdfResult> {
+    if (!file) {
+      throw new BadRequestException(
+        'Debes adjuntar un archivo PDF en el campo "file".',
+      );
+    }
+    if (file.mimetype !== 'application/pdf') {
+      throw new BadRequestException('Solo se permiten archivos PDF.');
+    }
+
+    return this.commandBus.execute(new UploadCvPdfCommand(file));
+  }
 
   @Get('active')
   @HttpCode(HttpStatus.OK)
