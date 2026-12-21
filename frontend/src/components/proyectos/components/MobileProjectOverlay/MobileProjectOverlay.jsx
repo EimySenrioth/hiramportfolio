@@ -26,6 +26,7 @@ export function MobileProjectOverlay({ project, onClose }) {
 
   return createPortal(
     <div
+      data-modal-overlay=""
       className={styles.backdrop}
       role="dialog"
       aria-modal="true"

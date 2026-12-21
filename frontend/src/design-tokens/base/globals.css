@@ -11,7 +11,7 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
-  background-color: var(--color-bg-canvas);
+  background-color: var(--color-bg-primary);
   overflow-x: clip;
 }
 
@@ -22,7 +22,7 @@ body {
   font-size: var(--text-base);
   line-height: 1.55;
   color: var(--color-text-primary);
-  background-color: var(--color-bg-canvas);
+  background-color: var(--color-bg-primary);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }

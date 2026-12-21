@@ -1,6 +1,6 @@
 .pageRoot {
-  min-height: 100vh;
-  background-color: var(--color-bg-canvas);
+  min-height: 100dvh;
+  background-color: var(--color-bg-primary);
   display: flex;
   flex-direction: column;
 }

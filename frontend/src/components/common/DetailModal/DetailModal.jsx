@@ -19,6 +19,22 @@ export function DetailModal({ item, categoryLabel = 'Detalle', simple = false, o
   useEffect(() => {
     if (!item) return undefined;
 
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    let previousContent = '';
+    let touched = false;
+
+    if (metaTheme && !metaTheme.dataset.detailModalTouch) {
+      previousContent = metaTheme.content;
+      metaTheme.dataset.detailModalTouch = '1';
+      const topbarBg = getComputedStyle(document.documentElement)
+        .getPropertyValue('--detail-modal-topbar-bg')
+        .trim();
+      if (topbarBg) {
+        metaTheme.content = topbarBg;
+      }
+      touched = true;
+    }
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose?.();
@@ -29,6 +45,15 @@ export function DetailModal({ item, categoryLabel = 'Detalle', simple = false, o
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
+
+      if (touched && metaTheme) {
+        metaTheme.content = previousContent;
+        delete metaTheme.dataset.detailModalTouch;
+      }
+
+      requestAnimationFrame(() => {
+        void document.documentElement.offsetHeight;
+      });
     };
   }, [item, onClose]);
 
@@ -39,6 +64,7 @@ export function DetailModal({ item, categoryLabel = 'Detalle', simple = false, o
 
   const modalContent = (
     <div
+      data-modal-overlay=""
       className={styles.backdrop}
       role="dialog"
       aria-modal="true"

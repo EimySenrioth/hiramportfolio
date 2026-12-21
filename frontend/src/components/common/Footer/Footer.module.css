@@ -3,9 +3,10 @@
   z-index: var(--z-proyectos);
   width: 100%;
   background: var(--color-bg-canvas);
-  box-shadow: 0 120px 0 0 var(--color-bg-canvas);
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--color-text-primary);
+  min-height: 0;
+  margin-bottom: 0;
 }
 
 .topAccent {
@@ -118,7 +119,7 @@
 
 .bottomBar {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 0.55rem clamp(1rem, 2vw, 2rem) calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  padding: 0.55rem clamp(1rem, 2vw, 2rem) calc(12px + env(safe-area-inset-bottom, 0px));
   text-align: center;
 }
 
