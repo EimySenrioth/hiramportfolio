@@ -8,7 +8,7 @@ export const contactMock = {
   eyebrow: 'Contacto',
   bannerTitle: 'Conectemos',
   bannerSubtitle: 'Disponible para proyectos y colaboraciones',
-  avatarUrl: '/avatar.png',
+  avatarUrl: '/avatar.webp',
   speechText: 'Escríbeme por cualquiera de estos canales o envíame un mensaje directo.',
   footerNote: 'Tiempo de respuesta habitual: menos de 24 horas',
   channels: [

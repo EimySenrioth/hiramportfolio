@@ -16,7 +16,7 @@ const {
   viewBox,
 } = polygons.portraitFourFrames;
 
-export function ProfilePortrait({ portraitUrl = '/avatar.png', altPhotoUrl = '/canalyt.jpg' }) {
+export function ProfilePortrait({ portraitUrl = '/avatar.webp', altPhotoUrl = '/canalyt.webp' }) {
   const [showAlt, setShowAlt] = useState(false);
   const uid = useId().replace(/:/g, '');
   const currentSrc = showAlt && altPhotoUrl ? altPhotoUrl : portraitUrl;

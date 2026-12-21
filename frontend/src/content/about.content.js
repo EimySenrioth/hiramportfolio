@@ -3,7 +3,7 @@
  */
 export const aboutMock = {
   sideTitle: 'Acerca de mi',
-  bannerImageUrl: '/IMG_20220317_210120307.jpg',
+  bannerImageUrl: '/IMG_20220317_210120307.webp',
   bannerAlt: 'Vista nocturna de edificios iluminados reflejados sobre el agua',
   tabs: [
     {

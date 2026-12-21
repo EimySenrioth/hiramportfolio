@@ -1,15 +1,7 @@
-/* Carga selectiva de 6 pesos estratégicos de Lagu Sans (RNF-001 Performance) */
+/* Carga selectiva de los 4 pesos usados de Lagu Sans en formato WOFF2 (RNF-001 Performance) */
 @font-face {
   font-family: 'Lagu Sans';
-  src: url('../../assets/fonts/lagusans/Lagu Sans Light.otf') format('opentype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Lagu Sans';
-  src: url('../../assets/fonts/lagusans/Lagu Sans Regular.otf') format('opentype');
+  src: url('../../assets/fonts/lagusans/Lagu Sans Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -17,7 +9,7 @@
 
 @font-face {
   font-family: 'Lagu Sans';
-  src: url('../../assets/fonts/lagusans/Lagu Sans Medium.otf') format('opentype');
+  src: url('../../assets/fonts/lagusans/Lagu Sans Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -25,7 +17,7 @@
 
 @font-face {
   font-family: 'Lagu Sans';
-  src: url('../../assets/fonts/lagusans/Lagu Sans SemiBold.otf') format('opentype');
+  src: url('../../assets/fonts/lagusans/Lagu Sans SemiBold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -33,16 +25,8 @@
 
 @font-face {
   font-family: 'Lagu Sans';
-  src: url('../../assets/fonts/lagusans/Lagu Sans Bold.otf') format('opentype');
+  src: url('../../assets/fonts/lagusans/Lagu Sans Bold.woff2') format('woff2');
   font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Lagu Sans';
-  src: url('../../assets/fonts/lagusans/Lagu Sans ExtraBold.otf') format('opentype');
-  font-weight: 800;
   font-style: normal;
   font-display: swap;
 }

@@ -15,7 +15,7 @@ export function ContactSocialCard({ contactData }) {
     eyebrow = 'Contacto',
     bannerTitle = 'Conectemos',
     bannerSubtitle = 'Disponible para proyectos y colaboraciones',
-    avatarUrl = '/avatar.png',
+    avatarUrl = '/avatar.webp',
     speechText,
     footerNote,
     channels = [],

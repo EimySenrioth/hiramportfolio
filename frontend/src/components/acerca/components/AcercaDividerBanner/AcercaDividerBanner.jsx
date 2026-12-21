@@ -1,7 +1,7 @@
 import styles from './AcercaDividerBanner.module.css';
 
 export function AcercaDividerBanner({
-  imageUrl = '/IMG_20220317_210120307.jpg',
+  imageUrl = '/IMG_20220317_210120307.webp',
   alt = 'Separador visual nocturno de Acerca de mí',
 }) {
   return (
