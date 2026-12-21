@@ -6,6 +6,7 @@ export * from './foundations/surfaces/scrollbar.js';
 export * from './foundations/shapes/polygons.js';
 export * from './foundations/layout/layers.js';
 export * from './components/common/buttons.js';
+export * from './components/common/skeleton.js';
 export * from './components/common/detail-modal.js';
 export * from './components/common/section-polygon.js';
 export * from './components/proyectos/project-detail.js';

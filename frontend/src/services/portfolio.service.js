@@ -1,4 +1,4 @@
-import { ENDPOINTS } from './endpoints/endpoints.js';
+import { API_GATEWAY_ORIGIN, ENDPOINTS } from './endpoints/endpoints.js';
 import {
   PROJECT_SLUG_ICON_MAP,
   PROJECT_SLUG_SHORT_TITLE_MAP,
@@ -12,9 +12,6 @@ import {
   technologiesFallback as technologiesMock,
   trajectoryContent as trajectoryMock,
 } from '@content/index.js';
-
-const USE_MOCKS = import.meta.env.VITE_USE_MOCKS !== 'false';
-const API_BASE = import.meta.env.VITE_API_GATEWAY_URL || '/api/v1';
 
 const techMap = new Map(technologiesMock.map((tech) => [tech.technology_id, tech]));
 
@@ -77,8 +74,8 @@ function mapInicioProfileToView(profile) {
     title: profile.professionalProfile,
     subtitle: 'EimySenrioth',
     content: profile.cvSummary,
-    portrait_url: '/avatar.png',
-    secondary_photo_url: '/canalyt.jpg',
+    portrait_url: '/avatar.webp',
+    secondary_photo_url: '/canalyt.webp',
     status: 'PUBLISHED',
     updated_at: profile.updatedAt,
   };
@@ -148,8 +145,22 @@ export async function getHomeEditorialContent(signal) {
   return mapInicioProfileToView(profile);
 }
 
+function mapActiveCvToView(data) {
+  if (!data) return null;
+  return {
+    cv_id: data.cvId,
+    file_name: data.fileName,
+    file_url: ENDPOINTS.PORTFOLIO.CV_DOWNLOAD,
+    file_format: data.fileFormat,
+    file_size: data.fileSize,
+    version: data.version,
+    is_active: data.isActive,
+    created_at: data.createdAt,
+  };
+}
+
 /**
- * MOD-003 (RF-003): Consulta el CV activo desde portfolio-service (PostgreSQL + Redis).
+ * MOD-003 (RF-003): Consulta el CV activo desde API Gateway -> portfolio-service.
  */
 export async function getActiveCv(signal) {
   const res = await fetch(ENDPOINTS.PORTFOLIO.CV_ACTIVE, {
@@ -161,16 +172,7 @@ export async function getActiveCv(signal) {
     throw new Error(`HTTP ${res.status} al obtener el CV activo`);
   }
   const data = await res.json();
-  return {
-    cv_id: data.cvId,
-    file_name: data.fileName,
-    file_url: ENDPOINTS.PORTFOLIO.CV_DOWNLOAD,
-    file_format: data.fileFormat,
-    file_size: data.fileSize,
-    version: data.version,
-    is_active: data.isActive,
-    created_at: data.createdAt,
-  };
+  return mapActiveCvToView(data);
 }
 
 export async function registerCvDownload(_cvId, source = 'inicio_bio1') {
@@ -191,7 +193,16 @@ const projectTechInFlight = new Map();
 function mapBackendProjectToView(project) {
   const isPrivate = Boolean(project.isPrivate);
   const repoUrl = isPrivate ? null : project.repositoryUrl || null;
-  const pdfMaster = project.pdfMaster || null;
+  const rawPdfMaster = project.pdfMaster || null;
+  const pdfMaster = rawPdfMaster
+    ? {
+        ...rawPdfMaster,
+        url:
+          rawPdfMaster.url && rawPdfMaster.url.startsWith('/')
+            ? `${API_GATEWAY_ORIGIN}${rawPdfMaster.url}`
+            : rawPdfMaster.url,
+      }
+    : null;
 
   const technologies = (project.technologies || []).map((t, index) => ({
     technology_id: t.slug || t.id,
@@ -309,12 +320,6 @@ export function prefetchProjectTechnologies(project) {
 }
 
 export async function getTechnologies() {
-  if (!USE_MOCKS) {
-    const res = await fetch(`${API_BASE}/technologies`);
-    if (!res.ok) throw new Error('Error al consultar tecnologías');
-    return res.json();
-  }
-
   return technologiesMock;
 }
 
@@ -364,13 +369,51 @@ export async function getTrajectoryData(signal) {
   };
 }
 
-export async function getContactContent() {
-  if (!USE_MOCKS) {
-    const res = await fetch(`${API_BASE}/contact/config`);
-    if (!res.ok) throw new Error('Error al consultar configuración de contacto');
-    return res.json();
+/**
+ * Carga inicial agregada en una sola petición HTTP al API Gateway
+ * (Inicio, CV activo, Proyectos y Testing) + contenido editorial estático.
+ */
+export async function getPortfolioBootstrap(signal) {
+  const res = await fetch(ENDPOINTS.PORTFOLIO.BOOTSTRAP, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal,
+  });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} al cargar el portafolio`);
   }
 
+  const data = await res.json();
+
+  const homeData = data.inicio
+    ? mapInicioProfileToView(data.inicio)
+    : { headerBlock: null, bioRows: [] };
+
+  const activeCv = mapActiveCvToView(data.activeCv);
+
+  const projects =
+    Array.isArray(data.projects) && data.projects.length > 0
+      ? [...data.projects.map(mapBackendProjectToView), ...UPCOMING_PROJECTS]
+      : [...projectsMock.map(normalizeProject), ...UPCOMING_PROJECTS];
+
+  const testingItems = Array.isArray(data.testing)
+    ? data.testing.map(mapTestingCaseToCard)
+    : [];
+
+  return {
+    homeData,
+    activeCv,
+    projects,
+    trajectoryData: {
+      ...trajectoryMock,
+      testing: testingItems,
+    },
+    contactData: contactMock,
+    aboutData: aboutMock,
+  };
+}
+
+export async function getContactContent() {
   return contactMock;
 }
 
@@ -401,11 +444,5 @@ export async function submitContactMessage(payload) {
 }
 
 export async function getAboutContent() {
-  if (!USE_MOCKS) {
-    const res = await fetch(`${API_BASE}/content?module=ACERCA`);
-    if (!res.ok) throw new Error('Error al consultar sección Acerca de mí');
-    return res.json();
-  }
-
   return aboutMock;
 }

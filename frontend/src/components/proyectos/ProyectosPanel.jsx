@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Skeleton } from '@components/common/Skeleton/Skeleton.jsx';
 import { ProjectIconGrid } from './components/ProjectIconGrid/ProjectIconGrid.jsx';
 import { ProjectDetailView } from './components/ProjectDetailView/ProjectDetailView.jsx';
 import { MobileProjectOverlay } from './components/MobileProjectOverlay/MobileProjectOverlay.jsx';
@@ -7,7 +8,7 @@ import styles from './ProyectosPanel.module.css';
 
 const MOBILE_OVERLAY_QUERY = '(max-width: 720px)';
 
-export function ProyectosPanel({ projects = [] }) {
+export function ProyectosPanel({ projects = [], isLoading = false }) {
   const [selectedProject, setSelectedProject] = useState(null);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined'
@@ -53,14 +54,38 @@ export function ProyectosPanel({ projects = [] }) {
             </div>
           </div>
 
-          <ProjectIconGrid
-            projects={visibleProjects}
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPrevPage={handlePrevPage}
-            onNextPage={handleNextPage}
-            onSelectProject={setSelectedProject}
-          />
+          {isLoading ? (
+            <div
+              aria-busy="true"
+              aria-label="Cargando proyectos"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                gap: '16px',
+                marginTop: '16px',
+              }}
+            >
+              {Array.from({ length: 6 }).map((_, index) => (
+                <Skeleton
+                  key={index}
+                  width="100%"
+                  height="110px"
+                  radius="var(--skeleton-radius-lg)"
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="skeleton-reveal">
+              <ProjectIconGrid
+                projects={visibleProjects}
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPrevPage={handlePrevPage}
+                onNextPage={handleNextPage}
+                onSelectProject={setSelectedProject}
+              />
+            </div>
+          )}
         </div>
       )}
 

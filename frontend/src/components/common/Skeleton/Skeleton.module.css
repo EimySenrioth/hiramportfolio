@@ -1,0 +1,19 @@
+.base {
+  flex-shrink: 0;
+}
+
+.rect {
+  border-radius: var(--skeleton-radius-md);
+}
+
+.text {
+  border-radius: var(--skeleton-radius-sm);
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+.pill {
+  border-radius: var(--skeleton-radius-pill);
+}

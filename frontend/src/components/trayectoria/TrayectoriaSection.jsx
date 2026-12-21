@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MirrorBackground } from '@components/common/MirrorBackground/MirrorBackground.jsx';
 import { PillNavBar } from '@components/common/PillNavBar/PillNavBar.jsx';
 import { DetailModal } from '@components/common/DetailModal/DetailModal.jsx';
+import { Skeleton } from '@components/common/Skeleton/Skeleton.jsx';
 import { TRAYECTORIA_CATEGORIES } from './constants/trayectoriaCategories.js';
 import { TrayectoriaBanner } from './components/TrayectoriaBanner/TrayectoriaBanner.jsx';
 import { TrayectoriaCardGrid } from './components/TrayectoriaCardGrid/TrayectoriaCardGrid.jsx';
@@ -16,7 +17,7 @@ const UNDER_CONSTRUCTION_CATEGORIES = new Set([
   'proyectos',
 ]);
 
-export function TrayectoriaSection({ trajectoryData = {} }) {
+export function TrayectoriaSection({ trajectoryData = {}, isLoading = false }) {
   const [activeCategoryId, setActiveCategoryId] = useState(TRAYECTORIA_CATEGORIES[0].id);
   const [selectedItem, setSelectedItem] = useState(null);
 
@@ -37,6 +38,15 @@ export function TrayectoriaSection({ trajectoryData = {} }) {
 
   const isUnderConstruction =
     UNDER_CONSTRUCTION_CATEGORIES.has(activeCategory.id) || activeItems.length === 0;
+
+  const maxVisibleItems = Math.max(
+    1,
+    ...TRAYECTORIA_CATEGORIES.filter((cat) => !UNDER_CONSTRUCTION_CATEGORIES.has(cat.id)).map(
+      (cat) => (trajectoryData[cat.id] || []).length,
+    ),
+  );
+  const desktopRows = Math.ceil(maxVisibleItems / 3);
+  const tabletRows = Math.ceil(maxVisibleItems / 2);
 
   return (
     <section className={styles.section} aria-label="Sección de trayectoria y certificaciones">
@@ -62,16 +72,46 @@ export function TrayectoriaSection({ trajectoryData = {} }) {
             />
           </div>
 
-          {isUnderConstruction ? (
-            <UnderConstructionState text="Trabajando en ello" />
-          ) : (
-            <TrayectoriaCardGrid
-              items={activeItems}
-              ctaText={activeCategory.ctaText}
-              categoryKey={activeCategory.id}
-              onSelectItem={setSelectedItem}
-            />
-          )}
+          <div
+            className={styles.contentStage}
+            style={{
+              '--traj-desktop-rows': desktopRows,
+              '--traj-tablet-rows': tabletRows,
+            }}
+          >
+            {isLoading && !UNDER_CONSTRUCTION_CATEGORIES.has(activeCategory.id) ? (
+              <div
+                aria-busy="true"
+                aria-label="Cargando tarjetas de trayectoria"
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                  gap: '16px',
+                  width: '100%',
+                }}
+              >
+                {Array.from({ length: 3 }).map((_, index) => (
+                  <Skeleton
+                    key={index}
+                    width="100%"
+                    height="220px"
+                    radius="var(--skeleton-radius-lg)"
+                  />
+                ))}
+              </div>
+            ) : isUnderConstruction ? (
+              <UnderConstructionState text="Trabajando en ello" />
+            ) : (
+              <div className="skeleton-reveal" style={{ width: '100%' }}>
+                <TrayectoriaCardGrid
+                  items={activeItems}
+                  ctaText={activeCategory.ctaText}
+                  categoryKey={activeCategory.id}
+                  onSelectItem={setSelectedItem}
+                />
+              </div>
+            )}
+          </div>
         </div>
 
         <aside className={styles.desktopBarSlot} aria-label="Navegación lateral de trayectoria">

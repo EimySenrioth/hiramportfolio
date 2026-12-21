@@ -9,6 +9,7 @@
 
 /* Component Tokens (espejo de src/components/) */
 @import './components/common/buttons.css';
+@import './components/common/skeleton.css';
 @import './components/common/pill-nav-bar.css';
 @import './components/common/detail-modal.css';
 @import './components/common/section-polygon.css';
