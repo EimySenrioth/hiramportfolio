@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronRight, Clock, ExternalLink, Layers, X } from 'lucide-react';
+import { useLockBodyScroll } from '@/hooks/useLockBodyScroll.js';
 import { TestingCardIcon } from '@components/trayectoria/components/TestingIcons/TestingCardIcon.jsx';
+import { TechIcon } from '@components/common/TechIcon/TechIcon.jsx';
 import styles from './DetailModal.module.css';
 
 const RARITY_CLASS = {
@@ -12,6 +14,8 @@ const RARITY_CLASS = {
 };
 
 export function DetailModal({ item, categoryLabel = 'Detalle', simple = false, onClose }) {
+  useLockBodyScroll(Boolean(item));
+
   useEffect(() => {
     if (!item) return undefined;
 
@@ -21,12 +25,9 @@ export function DetailModal({ item, categoryLabel = 'Detalle', simple = false, o
       }
     };
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [item, onClose]);
@@ -71,7 +72,7 @@ export function DetailModal({ item, categoryLabel = 'Detalle', simple = false, o
               {item.icon_key ? (
                 <TestingCardIcon iconKey={item.icon_key} size={42} />
               ) : (
-                <i className={`${item.icon_class} ${styles.iconGlyph}`} />
+                <TechIcon iconClass={item.icon_class} className={styles.iconGlyph} />
               )}
             </div>
 

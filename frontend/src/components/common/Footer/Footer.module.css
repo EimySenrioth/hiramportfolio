@@ -2,7 +2,8 @@
   position: relative;
   z-index: var(--z-proyectos);
   width: 100%;
-  background: rgba(6, 9, 18, 0.96);
+  background: var(--color-bg-canvas);
+  box-shadow: 0 120px 0 0 var(--color-bg-canvas);
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--color-text-primary);
 }

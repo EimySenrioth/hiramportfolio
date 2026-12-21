@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { ArrowLeft } from 'lucide-react';
+import { useLockBodyScroll } from '@/hooks/useLockBodyScroll.js';
 import { AcercaDetailPanel } from '../AcercaDetailPanel/AcercaDetailPanel.jsx';
 import styles from './MobileAcercaOverlay.module.css';
 
 export function MobileAcercaOverlay({ item, onClose }) {
   const dialogRef = useRef(null);
+  useLockBodyScroll(Boolean(item));
 
   useEffect(() => {
     const dialogEl = dialogRef.current;

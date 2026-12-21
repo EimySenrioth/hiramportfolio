@@ -1,14 +1,14 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { useLockBodyScroll } from '@/hooks/useLockBodyScroll.js';
 import { ProjectDetailView } from '../ProjectDetailView/ProjectDetailView.jsx';
 import styles from './MobileProjectOverlay.module.css';
 
 export function MobileProjectOverlay({ project, onClose }) {
+  useLockBodyScroll(Boolean(project));
+
   useEffect(() => {
     if (!project) return undefined;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -18,7 +18,6 @@ export function MobileProjectOverlay({ project, onClose }) {
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [project, onClose]);
