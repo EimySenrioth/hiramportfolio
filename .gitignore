@@ -59,10 +59,16 @@ Desktop.ini
 
 # Local scripts & uploads
 start.bat
-uploads/
+**/uploads/*
+!**/uploads/cv/
+**/uploads/cv/*
+!**/uploads/cv/.gitkeep
 *.pdf
 .agents/
 testint/
+
+# archivo de prueba
+backend/portfolio-service/endpoints/
 
 # Database migrations & SQL dumps
 **/prisma/migrations/
