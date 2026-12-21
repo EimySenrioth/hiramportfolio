@@ -91,6 +91,9 @@
   line-height: 1.15;
   color: var(--traj-banner-title-color);
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .bannerSubtitle {

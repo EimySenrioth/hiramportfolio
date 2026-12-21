@@ -22,7 +22,17 @@
   flex-direction: column;
   gap: 1.75rem;
   min-width: 0;
-  min-height: 520px;
+  width: 100%;
+}
+
+.contentStage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(
+    var(--traj-desktop-rows, 1) * (var(--traj-card-body-min-height) + var(--traj-card-footer-height) + 5px) +
+    (var(--traj-desktop-rows, 1) - 1) * var(--traj-card-gap)
+  );
 }
 
 .desktopBarSlot {
@@ -40,6 +50,13 @@
   .inner {
     grid-template-columns: minmax(0, calc(var(--traj-card-max-width) * 2 + var(--traj-card-gap))) auto;
   }
+
+  .contentStage {
+    min-height: calc(
+      var(--traj-tablet-rows, 1) * (var(--traj-card-body-min-height) + var(--traj-card-footer-height) + 5px) +
+      (var(--traj-tablet-rows, 1) - 1) * var(--traj-card-gap)
+    );
+  }
 }
 
 @media (max-width: 860px) {
@@ -53,5 +70,11 @@
 
   .mobileBarSlot {
     display: flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .contentStage {
+    min-height: calc(var(--traj-card-body-min-height) + var(--traj-card-footer-height) + 52px);
   }
 }
