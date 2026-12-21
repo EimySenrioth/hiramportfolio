@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { HealthModule } from './common/health/health.module';
 import { ContactModule } from './modules/contact/contact.module';
+import { PortfolioProxyModule } from './modules/portfolio/portfolio-proxy.module';
 
 const isDev = process.env.NODE_ENV === 'development';
 const LIMITS = isDev
@@ -20,6 +21,7 @@ const LIMITS = isDev
     ]),
     HealthModule,
     ContactModule,
+    PortfolioProxyModule,
   ],
 })
 export class AppModule {}
