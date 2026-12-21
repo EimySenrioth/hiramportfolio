@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Code2 } from 'lucide-react';
 import { PillNavBar } from '@components/common/PillNavBar/PillNavBar.jsx';
+import { TechIcon } from '@components/common/TechIcon/TechIcon.jsx';
 import styles from './MobileTechBar.module.css';
 
 export function MobileTechBar({ technologies = [], activeId: controlledId, onSelect }) {
@@ -26,7 +27,7 @@ export function MobileTechBar({ technologies = [], activeId: controlledId, onSel
       tech.icon_url ? (
         <img src={tech.icon_url} alt="" width="20" height="20" />
       ) : tech.icon_class ? (
-        <i className={tech.icon_class} aria-hidden="true" />
+        <TechIcon iconClass={tech.icon_class} />
       ) : (
         <Code2 size={18} strokeWidth={2} aria-hidden="true" />
       ),

@@ -1,5 +1,6 @@
 import { Clock, ExternalLink, Lock } from 'lucide-react';
 import { TestingCardIcon } from '../TestingIcons/TestingCardIcon.jsx';
+import { TechIcon } from '@components/common/TechIcon/TechIcon.jsx';
 import styles from './TrayectoriaCard.module.css';
 
 const RARITY_CLASS = {
@@ -31,7 +32,7 @@ export function TrayectoriaCard({ item, ctaText, onSelect }) {
           {item.icon_key ? (
             <TestingCardIcon iconKey={item.icon_key} size={62} className={styles.customSvgIcon} />
           ) : (
-            <i className={`${item.icon_class} ${styles.iconGlyph}`} />
+            <TechIcon iconClass={item.icon_class} className={styles.iconGlyph} />
           )}
         </div>
 

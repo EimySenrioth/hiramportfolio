@@ -1,0 +1,12 @@
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.monochrome {
+  filter: brightness(0) invert(1);
+}

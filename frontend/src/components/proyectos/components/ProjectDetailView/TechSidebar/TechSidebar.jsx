@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Code2 } from 'lucide-react';
+import { TechIcon } from '@components/common/TechIcon/TechIcon.jsx';
 import { MobileTechBar } from './MobileTechBar/MobileTechBar.jsx';
 import styles from './TechSidebar.module.css';
 
@@ -70,7 +71,7 @@ export function TechSidebar({ technologies = [], activeId: controlledId, onSelec
                   {tech.icon_url ? (
                     <img src={tech.icon_url} alt="" width="20" height="20" />
                   ) : tech.icon_class ? (
-                    <i className={tech.icon_class} />
+                    <TechIcon iconClass={tech.icon_class} />
                   ) : (
                     <Code2 size={18} strokeWidth={2} />
                   )}
