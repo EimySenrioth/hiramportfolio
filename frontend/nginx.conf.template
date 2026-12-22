@@ -6,11 +6,23 @@ server {
     index index.html;
 
     gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
     gzip_types text/plain text/css application/json application/javascript text/xml application/xml text/javascript image/svg+xml;
 
     location /assets/ {
         expires 1y;
         add_header Cache-Control "public, immutable";
+    }
+
+    location ~* \.(?:webp|png|jpe?g|svg|ico|woff2)$ {
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000, stale-while-revalidate=86400";
+        try_files $uri =404;
+    }
+
+    location = /index.html {
+        add_header Cache-Control "no-cache";
     }
 
     location / {
