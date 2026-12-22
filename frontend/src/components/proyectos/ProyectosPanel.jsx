@@ -1,10 +1,19 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Skeleton } from '@components/common/Skeleton/Skeleton.jsx';
 import { ProjectIconGrid } from './components/ProjectIconGrid/ProjectIconGrid.jsx';
-import { ProjectDetailView } from './components/ProjectDetailView/ProjectDetailView.jsx';
-import { MobileProjectOverlay } from './components/MobileProjectOverlay/MobileProjectOverlay.jsx';
 import { useProjectPagination } from './hooks/useProjectPagination.js';
 import styles from './ProyectosPanel.module.css';
+
+const ProjectDetailView = lazy(() =>
+  import('./components/ProjectDetailView/ProjectDetailView.jsx').then((m) => ({
+    default: m.ProjectDetailView,
+  })),
+);
+const MobileProjectOverlay = lazy(() =>
+  import('./components/MobileProjectOverlay/MobileProjectOverlay.jsx').then((m) => ({
+    default: m.MobileProjectOverlay,
+  })),
+);
 
 const MOBILE_OVERLAY_QUERY = '(max-width: 720px)';
 
@@ -33,11 +42,17 @@ export function ProyectosPanel({ projects = [], isLoading = false }) {
   return (
     <section id="proyectos" className={styles.panel} aria-labelledby="mis-proyectos-heading">
       {showInlineDetail ? (
-        <ProjectDetailView
-          key={selectedProject.project_id}
-          project={selectedProject}
-          onBack={() => setSelectedProject(null)}
-        />
+        <Suspense
+          fallback={
+            <Skeleton width="100%" height="320px" radius="var(--skeleton-radius-lg)" />
+          }
+        >
+          <ProjectDetailView
+            key={selectedProject.project_id}
+            project={selectedProject}
+            onBack={() => setSelectedProject(null)}
+          />
+        </Suspense>
       ) : (
         <div className={styles.carouselView}>
           <div className={styles.headerArea}>
@@ -90,10 +105,12 @@ export function ProyectosPanel({ projects = [], isLoading = false }) {
       )}
 
       {showMobileOverlay && (
-        <MobileProjectOverlay
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
+        <Suspense fallback={null}>
+          <MobileProjectOverlay
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        </Suspense>
       )}
     </section>
   );

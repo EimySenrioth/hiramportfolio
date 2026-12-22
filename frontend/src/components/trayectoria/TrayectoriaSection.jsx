@@ -7,6 +7,7 @@ import { TRAYECTORIA_CATEGORIES } from './constants/trayectoriaCategories.js';
 import { TrayectoriaBanner } from './components/TrayectoriaBanner/TrayectoriaBanner.jsx';
 import { TrayectoriaCardGrid } from './components/TrayectoriaCardGrid/TrayectoriaCardGrid.jsx';
 import { UnderConstructionState } from './components/UnderConstructionState/UnderConstructionState.jsx';
+import { trajectoryMock } from '@content/trajectory.content.js';
 import styles from './TrayectoriaSection.module.css';
 
 const UNDER_CONSTRUCTION_CATEGORIES = new Set([
@@ -25,7 +26,8 @@ export function TrayectoriaSection({ trajectoryData = {}, isLoading = false }) {
     TRAYECTORIA_CATEGORIES.find((cat) => cat.id === activeCategoryId) ||
     TRAYECTORIA_CATEGORIES[0];
 
-  const activeItems = trajectoryData[activeCategory.id] || [];
+  const mergedTrajectory = { ...trajectoryMock, ...trajectoryData };
+  const activeItems = mergedTrajectory[activeCategory.id] || [];
 
   const navItems = TRAYECTORIA_CATEGORIES.map((cat) => {
     const IconComponent = cat.icon;

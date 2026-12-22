@@ -70,6 +70,9 @@ export function ContactSocialCard({ contactData }) {
               <img
                 src={avatarUrl}
                 alt="Avatar de contacto"
+                width={102}
+                height={102}
+                loading="lazy"
                 className={styles.avatarImg}
               />
             </div>

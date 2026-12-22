@@ -6,7 +6,10 @@ export function AcercaDividerBanner({
 }) {
   return (
     <div className={styles.banner}>
-      <img src={imageUrl} alt={alt} className={styles.bannerImg} loading="lazy" />
+      <picture style={{ display: 'contents' }}>
+        <source media="(max-width: 640px)" srcSet="/banner-movil.webp" />
+        <img src={imageUrl} alt={alt} className={styles.bannerImg} loading="lazy" />
+      </picture>
       <div className={styles.bannerVignette} aria-hidden="true" />
     </div>
   );

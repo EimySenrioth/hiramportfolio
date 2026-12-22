@@ -5,13 +5,7 @@ import {
   TECH_SLUG_ICON_MAP,
   UPCOMING_PROJECTS,
 } from '@components/proyectos/constants/projectDisplayConfig.js';
-import {
-  aboutContent as aboutMock,
-  contactContent as contactMock,
-  projectsFallback as projectsMock,
-  technologiesFallback as technologiesMock,
-  trajectoryContent as trajectoryMock,
-} from '@content/index.js';
+import { technologiesMock } from '@content/technologies.fallback.js';
 
 const techMap = new Map(technologiesMock.map((tech) => [tech.technology_id, tech]));
 
@@ -363,6 +357,7 @@ export async function getTrajectoryData(signal) {
     if (err.name === 'AbortError') throw err;
   }
 
+  const { trajectoryMock } = await import('@content/trajectory.content.js');
   return {
     ...trajectoryMock,
     testing: testingItems,
@@ -371,7 +366,7 @@ export async function getTrajectoryData(signal) {
 
 /**
  * Carga inicial agregada en una sola petición HTTP al API Gateway
- * (Inicio, CV activo, Proyectos y Testing) + contenido editorial estático.
+ * (Inicio, CV activo, Proyectos y Testing).
  */
 export async function getPortfolioBootstrap(signal) {
   const res = await fetch(ENDPOINTS.PORTFOLIO.BOOTSTRAP, {
@@ -391,10 +386,13 @@ export async function getPortfolioBootstrap(signal) {
 
   const activeCv = mapActiveCvToView(data.activeCv);
 
-  const projects =
-    Array.isArray(data.projects) && data.projects.length > 0
-      ? [...data.projects.map(mapBackendProjectToView), ...UPCOMING_PROJECTS]
-      : [...projectsMock.map(normalizeProject), ...UPCOMING_PROJECTS];
+  let projects;
+  if (Array.isArray(data.projects) && data.projects.length > 0) {
+    projects = [...data.projects.map(mapBackendProjectToView), ...UPCOMING_PROJECTS];
+  } else {
+    const { projectsMock } = await import('@content/projects.fallback.js');
+    projects = [...projectsMock.map(normalizeProject), ...UPCOMING_PROJECTS];
+  }
 
   const testingItems = Array.isArray(data.testing)
     ? data.testing.map(mapTestingCaseToCard)
@@ -405,15 +403,13 @@ export async function getPortfolioBootstrap(signal) {
     activeCv,
     projects,
     trajectoryData: {
-      ...trajectoryMock,
       testing: testingItems,
     },
-    contactData: contactMock,
-    aboutData: aboutMock,
   };
 }
 
 export async function getContactContent() {
+  const { contactMock } = await import('@content/contact.content.js');
   return contactMock;
 }
 
@@ -444,5 +440,6 @@ export async function submitContactMessage(payload) {
 }
 
 export async function getAboutContent() {
+  const { aboutMock } = await import('@content/about.content.js');
   return aboutMock;
 }

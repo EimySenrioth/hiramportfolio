@@ -6,11 +6,12 @@ import { AcercaDividerBanner } from './components/AcercaDividerBanner/AcercaDivi
 import { AcercaSideColumn } from './components/AcercaSideColumn/AcercaSideColumn.jsx';
 import { AcercaTabBar } from './components/AcercaTabBar/AcercaTabBar.jsx';
 import { MobileAcercaOverlay } from './components/MobileAcercaOverlay/MobileAcercaOverlay.jsx';
+import { aboutMock } from '@content/about.content.js';
 import styles from './AcercaSection.module.css';
 
 const MOBILE_OVERLAY_QUERY = '(max-width: 860px)';
 
-export function AcercaSection({ aboutData = null }) {
+export function AcercaSection({ aboutData = aboutMock }) {
   const tabs = aboutData?.tabs || [];
   const [selectedTabId, setSelectedTabId] = useState(null);
   const [selectedItemId, setSelectedItemId] = useState(null);

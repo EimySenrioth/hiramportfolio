@@ -10,22 +10,21 @@ server {
     gzip_min_length 1024;
     gzip_types text/plain text/css application/json application/javascript text/xml application/xml text/javascript image/svg+xml;
 
-    location /assets/ {
-        expires 1y;
-        add_header Cache-Control "public, immutable";
-    }
-
-    location ~* \.(?:webp|png|jpe?g|svg|ico|woff2)$ {
-        expires 30d;
-        add_header Cache-Control "public, max-age=2592000, stale-while-revalidate=86400";
+    # Caché inmutable de 1 año SOLO para assets con hash de Vite (^~ evita que la regex inferior la pise)
+    location ^~ /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
         try_files $uri =404;
     }
 
-    location = /index.html {
-        add_header Cache-Control "no-cache";
+    # Caché de 7 días para archivos estáticos de public/ (sin hash)
+    location ~* \.(webp|png|jpe?g|gif|ico|svg)$ {
+        add_header Cache-Control "public, max-age=604800";
+        try_files $uri =404;
     }
 
+    # Fallback para la SPA (no cachear index.html)
     location / {
         try_files $uri $uri/ /index.html;
+        add_header Cache-Control "no-cache";
     }
 }

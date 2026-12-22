@@ -85,8 +85,10 @@ backend/portfolio-service/endpoints/
 *.ico
 *.tiff
 !frontend/public/avatar.webp
+!frontend/public/avatar-contact.webp
 !frontend/public/canalyt.webp
 !frontend/public/IMG_20220317_210120307.webp
+!frontend/public/banner-movil.webp
 
 # Videos
 *.mp4
