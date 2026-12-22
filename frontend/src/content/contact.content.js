@@ -30,8 +30,9 @@ export const contactMock = {
     },
     {
       id: 'email',
-      label: 'Enviar correo directo',
-      url: 'mailto:eimy.senrioth@example.dev',
+      label: 'Correo directo',
+      url: 'mailto:itanlopez406@gmail.com',
+      copyText: 'itanlopez406@gmail.com',
       iconType: 'mail',
       badgeBg: '#5865f2',
       badgeColor: '#ffffff',

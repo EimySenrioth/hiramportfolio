@@ -66,6 +66,7 @@ start.bat
 *.pdf
 .agents/
 testint/
+actualizar para 2027.txt
 
 # archivo de prueba
 backend/portfolio-service/endpoints/
