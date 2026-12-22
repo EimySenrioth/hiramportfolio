@@ -10,16 +10,17 @@ export class R2StorageProvider implements StorageProvider {
   private readonly bucket: string;
 
   constructor(private readonly configService: ConfigService) {
-    const accountId = this.configService.get<string>('R2_ACCOUNT_ID', '');
+    const accountId = this.configService.get<string>('R2_ACCOUNT_ID', '').trim();
     const endpoint =
-      this.configService.get<string>('R2_ENDPOINT') ||
+      this.configService.get<string>('R2_ENDPOINT', '').trim() ||
       (accountId ? `https://${accountId}.r2.cloudflarestorage.com` : '');
-    const accessKeyId = this.configService.get<string>('R2_ACCESS_KEY_ID', '');
-    const secretAccessKey = this.configService.get<string>(
-      'R2_SECRET_ACCESS_KEY',
-      '',
-    );
-    this.bucket = this.configService.get<string>('R2_BUCKET_NAME', '');
+    const accessKeyId = this.configService
+      .get<string>('R2_ACCESS_KEY_ID', '')
+      .trim();
+    const secretAccessKey = this.configService
+      .get<string>('R2_SECRET_ACCESS_KEY', '')
+      .trim();
+    this.bucket = this.configService.get<string>('R2_BUCKET_NAME', '').trim();
 
     this.client = new S3Client({
       region: 'auto',

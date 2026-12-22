@@ -17,14 +17,24 @@ export class R2StorageService {
 
   private getClient(): S3Client {
     if (!this.s3Client) {
+      const accountId = this.config.get<string>('R2_ACCOUNT_ID', '').trim();
+      const endpoint =
+        this.config.get<string>('R2_ENDPOINT', '').trim() ||
+        (accountId ? `https://${accountId}.r2.cloudflarestorage.com` : '');
+      if (!endpoint) {
+        throw new Error(
+          'Configuración R2 incompleta: define R2_ENDPOINT o R2_ACCOUNT_ID.',
+        );
+      }
+
       this.s3Client = new S3Client({
         region: 'auto', // En Cloudflare R2 siempre se usa 'auto'
-        endpoint: this.config.getOrThrow<string>('R2_ENDPOINT'),
+        endpoint,
         credentials: {
-          accessKeyId: this.config.getOrThrow<string>('R2_ACCESS_KEY_ID'),
-          secretAccessKey: this.config.getOrThrow<string>(
-            'R2_SECRET_ACCESS_KEY',
-          ),
+          accessKeyId: this.config.getOrThrow<string>('R2_ACCESS_KEY_ID').trim(),
+          secretAccessKey: this.config
+            .getOrThrow<string>('R2_SECRET_ACCESS_KEY')
+            .trim(),
         },
       });
     }
@@ -35,9 +45,10 @@ export class R2StorageService {
     file: Express.Multer.File,
     folder = 'pdfs',
   ): Promise<UploadedPdfResult> {
-    const bucket = this.config.getOrThrow<string>('R2_BUCKET_NAME');
+    const bucket = this.config.getOrThrow<string>('R2_BUCKET_NAME').trim();
     const publicUrl = this.config
       .getOrThrow<string>('R2_PUBLIC_URL')
+      .trim()
       .replace(/\/+$/, '');
 
     const cleanName = file.originalname.replace(/\s+/g, '-').toLowerCase();
