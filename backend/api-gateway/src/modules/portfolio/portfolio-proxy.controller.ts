@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  Header,
   HttpCode,
   HttpStatus,
   Param,
@@ -20,30 +21,36 @@ import {
   PortfolioProxyService,
 } from './portfolio-proxy.service';
 
+const PUBLIC_READ_CACHE_CONTROL = 'public, max-age=60, stale-while-revalidate=300';
+
 @SkipThrottle()
 @Controller('portfolio')
 export class PortfolioProxyController {
   constructor(private readonly portfolioProxy: PortfolioProxyService) {}
 
   @Get('bootstrap')
+  @Header('Cache-Control', PUBLIC_READ_CACHE_CONTROL)
   @HttpCode(HttpStatus.OK)
   async getBootstrap(): Promise<BootstrapPayload> {
     return this.portfolioProxy.getBootstrap();
   }
 
   @Get('inicio')
+  @Header('Cache-Control', PUBLIC_READ_CACHE_CONTROL)
   @HttpCode(HttpStatus.OK)
   async getInicio() {
     return this.portfolioProxy.forwardJson('portfolio/inicio');
   }
 
   @Get('cv/active')
+  @Header('Cache-Control', PUBLIC_READ_CACHE_CONTROL)
   @HttpCode(HttpStatus.OK)
   async getActiveCv() {
     return this.portfolioProxy.forwardJson('portfolio/cv/active');
   }
 
   @Post('cv/active/download')
+  @Header('Cache-Control', 'no-store')
   @SkipThrottle({ default: false, daily: true })
   @UseGuards(RealIpThrottlerGuard)
   @Throttle({ default: { limit: 3, ttl: 60_000 } })
@@ -57,6 +64,7 @@ export class PortfolioProxyController {
   }
 
   @Get('cv/file/:fileName')
+  @Header('Cache-Control', 'no-store')
   @SkipThrottle({ default: false, daily: true })
   @UseGuards(RealIpThrottlerGuard)
   @Throttle({ default: { limit: 3, ttl: 60_000 } })
@@ -72,6 +80,7 @@ export class PortfolioProxyController {
   }
 
   @Get('projects')
+  @Header('Cache-Control', PUBLIC_READ_CACHE_CONTROL)
   @HttpCode(HttpStatus.OK)
   async getProjects(
     @Query('technology') technology?: string,
@@ -83,6 +92,7 @@ export class PortfolioProxyController {
   }
 
   @Get('projects/:id')
+  @Header('Cache-Control', PUBLIC_READ_CACHE_CONTROL)
   @HttpCode(HttpStatus.OK)
   async getProjectById(@Param('id') id: string) {
     return this.portfolioProxy.forwardJson(
@@ -91,6 +101,7 @@ export class PortfolioProxyController {
   }
 
   @Get('projects/:id/technologies/:slug')
+  @Header('Cache-Control', PUBLIC_READ_CACHE_CONTROL)
   @HttpCode(HttpStatus.OK)
   async getProjectTechDetail(
     @Param('id') id: string,
@@ -102,6 +113,7 @@ export class PortfolioProxyController {
   }
 
   @Get('projects/:id/pdf-master')
+  @Header('Cache-Control', 'no-store')
   @SkipThrottle({ default: false, daily: true })
   @UseGuards(RealIpThrottlerGuard)
   @Throttle({ default: { limit: 3, ttl: 60_000 } })
@@ -117,6 +129,7 @@ export class PortfolioProxyController {
   }
 
   @Get('testing')
+  @Header('Cache-Control', PUBLIC_READ_CACHE_CONTROL)
   @HttpCode(HttpStatus.OK)
   async getTestingCases() {
     return this.portfolioProxy.forwardJson('portfolio/testing');

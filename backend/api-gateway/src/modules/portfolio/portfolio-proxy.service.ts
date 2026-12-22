@@ -12,6 +12,8 @@ import Redis from 'ioredis';
 import { createRedisClient } from '../../common/redis/redis-connection.util';
 
 const MONTHLY_TTL_SECONDS = 35 * 24 * 60 * 60;
+const BOOTSTRAP_CACHE_KEY = 'gateway:portfolio:bootstrap';
+const DEFAULT_BOOTSTRAP_CACHE_TTL_SECONDS = 60;
 
 export interface BootstrapPayload {
   inicio: unknown;
@@ -26,6 +28,7 @@ export class PortfolioProxyService implements OnModuleDestroy {
   private readonly portfolioServiceUrl: string;
   private readonly redis: Redis;
   private readonly monthlyDownloadLimit: number;
+  private readonly bootstrapCacheTtlSeconds: number;
 
   constructor(private readonly configService: ConfigService) {
     const raw = this.configService.get<string>(
@@ -41,6 +44,17 @@ export class PortfolioProxyService implements OnModuleDestroy {
       Number.isFinite(configuredLimit) && configuredLimit > 0
         ? configuredLimit
         : 200;
+
+    const configuredBootstrapTtl = Number(
+      this.configService.get<string>(
+        'BOOTSTRAP_CACHE_TTL',
+        String(DEFAULT_BOOTSTRAP_CACHE_TTL_SECONDS),
+      ),
+    );
+    this.bootstrapCacheTtlSeconds =
+      Number.isFinite(configuredBootstrapTtl) && configuredBootstrapTtl >= 0
+        ? Math.floor(configuredBootstrapTtl)
+        : DEFAULT_BOOTSTRAP_CACHE_TTL_SECONDS;
 
     this.redis = createRedisClient(this.configService, {
       maxRetriesPerRequest: 2,
@@ -195,6 +209,12 @@ export class PortfolioProxyService implements OnModuleDestroy {
           };
         }
       }
+      return data;
+    }
+
+    // En modo R2 el navegador descarga directo de Cloudflare sin pasar por GET /cv/file/:fileName
+    if (typeof data?.downloadUrl === 'string' && data.downloadUrl.length > 0) {
+      await this.assertMonthlyDownloadQuota({ increment: true });
     }
 
     return data;
@@ -261,6 +281,19 @@ export class PortfolioProxyService implements OnModuleDestroy {
   }
 
   async getBootstrap(): Promise<BootstrapPayload> {
+    if (this.bootstrapCacheTtlSeconds > 0) {
+      try {
+        const cached = await this.redis.get(BOOTSTRAP_CACHE_KEY);
+        if (cached) {
+          return JSON.parse(cached) as BootstrapPayload;
+        }
+      } catch (error) {
+        this.logger.warn(
+          `No se pudo leer caché de bootstrap en Redis (fail-open): ${(error as Error).message}`,
+        );
+      }
+    }
+
     const [inicioRes, cvRes, projectsRes, testingRes] = await Promise.allSettled([
       this.forwardJson('portfolio/inicio'),
       this.forwardJson('portfolio/cv/active'),
@@ -268,7 +301,13 @@ export class PortfolioProxyService implements OnModuleDestroy {
       this.forwardJson<unknown[]>('portfolio/testing'),
     ]);
 
-    return {
+    const allFulfilled =
+      inicioRes.status === 'fulfilled' &&
+      cvRes.status === 'fulfilled' &&
+      projectsRes.status === 'fulfilled' &&
+      testingRes.status === 'fulfilled';
+
+    const payload: BootstrapPayload = {
       inicio: inicioRes.status === 'fulfilled' ? inicioRes.value : null,
       activeCv: cvRes.status === 'fulfilled' ? cvRes.value : null,
       projects:
@@ -280,5 +319,22 @@ export class PortfolioProxyService implements OnModuleDestroy {
           ? testingRes.value
           : [],
     };
+
+    if (allFulfilled && this.bootstrapCacheTtlSeconds > 0) {
+      try {
+        await this.redis.set(
+          BOOTSTRAP_CACHE_KEY,
+          JSON.stringify(payload),
+          'EX',
+          this.bootstrapCacheTtlSeconds,
+        );
+      } catch (error) {
+        this.logger.warn(
+          `No se pudo guardar caché de bootstrap en Redis (fail-open): ${(error as Error).message}`,
+        );
+      }
+    }
+
+    return payload;
   }
 }
