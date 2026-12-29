@@ -111,6 +111,7 @@ services:
 
   frontend:
     image: node:20-alpine
+    image: node:24-alpine
     container_name: cvpage-frontend
     restart: unless-stopped
     mem_limit: 512m
